@@ -1,0 +1,17 @@
+{
+  "volume": 12000,
+  "area": 3800,
+  "bbox": [
+    [
+      -20,
+      -15,
+      0
+    ],
+    [
+      20,
+      15,
+      10
+    ]
+  ],
+  "derivation": "faults that need evaluating are none while the root does not use them"
+}

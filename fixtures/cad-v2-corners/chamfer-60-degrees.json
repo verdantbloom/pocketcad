@@ -1,0 +1,159 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "p1",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "p2",
+        "type": "point",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "p3",
+        "type": "point",
+        "x": 20,
+        "y": 34.64101615137754
+      },
+      {
+        "id": "l1",
+        "type": "line",
+        "a": "p1",
+        "b": "p2"
+      },
+      {
+        "id": "l2",
+        "type": "line",
+        "a": "p2",
+        "b": "p3"
+      },
+      {
+        "id": "l3",
+        "type": "line",
+        "a": "p3",
+        "b": "p1"
+      }
+    ],
+    "constraints": []
+  },
+  "operation": {
+    "type": "chamfer",
+    "lines": [
+      "l1",
+      "l2"
+    ],
+    "d": 6,
+    "d2": 6
+  },
+  "expected": {
+    "status": "done",
+    "sketch": {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 20,
+          "y": 34.64101615137754
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "t1"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "t2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "p1"
+        },
+        {
+          "id": "t1",
+          "type": "point",
+          "x": 34,
+          "y": 0
+        },
+        {
+          "id": "t2",
+          "type": "point",
+          "x": 37,
+          "y": 5.196152422706632
+        },
+        {
+          "id": "cut",
+          "type": "line",
+          "a": "t1",
+          "b": "t2"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "on1",
+          "type": "point_on",
+          "refs": [
+            "p2",
+            "l1"
+          ]
+        },
+        {
+          "id": "on2",
+          "type": "point_on",
+          "refs": [
+            "p2",
+            "l2"
+          ]
+        },
+        {
+          "id": "size1",
+          "type": "distance",
+          "refs": [
+            "p2",
+            "t1"
+          ],
+          "value": 6
+        },
+        {
+          "id": "size2",
+          "type": "distance",
+          "refs": [
+            "p2",
+            "t2"
+          ],
+          "value": 6
+        }
+      ]
+    },
+    "dof": 6,
+    "redundant": [],
+    "derivation": "6 mm along each line"
+  },
+  "then": []
+}

@@ -1,0 +1,17 @@
+{
+  "volume": 11725.333333333332,
+  "area": 3664.742365084002,
+  "bbox": [
+    [
+      -20,
+      -15,
+      0
+    ],
+    [
+      20,
+      15,
+      10
+    ]
+  ],
+  "derivation": "d = 1 into the top face, d2 = 4 down the wall"
+}

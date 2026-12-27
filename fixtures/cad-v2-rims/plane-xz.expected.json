@@ -1,0 +1,17 @@
+{
+  "volume": 5405.333333333333,
+  "area": 2099.8181400592953,
+  "bbox": [
+    [
+      0,
+      -8,
+      0
+    ],
+    [
+      30,
+      6,
+      20
+    ]
+  ],
+  "derivation": "the top of a pad on XZ is its -Y end, here y=-8"
+}

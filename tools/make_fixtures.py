@@ -4,7 +4,7 @@ vertex rules in SPEC.md and MESH-FORMAT.md. Standard library only.
 
   make_fixtures.py          write the fixtures
   make_fixtures.py --check  verify formulas, that the files on disk match this script, and that the separate
-                            reader and solver in check_sketches.py reach the version 2 results
+                            readers and solver in check_sketches.py and check_edges.py reach the version 2 results
 """
 import json
 import math
@@ -12,7 +12,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import check_edges
 import check_sketches
+import edge_fixtures
 import sketch_fixtures
 
 ROOT = Path(__file__).resolve().parent.parent / "fixtures"
@@ -293,12 +295,15 @@ def mesh_fixtures():
 
 def files():
     for folder, ext, items in (("cad", ".pcad", cad_fixtures()), ("mesh", ".pmesh", mesh_fixtures()),
-                               ("cad-v2", ".pcad", sketch_fixtures.documents())):
+                               ("cad-v2", ".pcad", sketch_fixtures.documents()),
+                               ("cad-v2-rims", ".pcad", edge_fixtures.documents())):
         for name, (doc, expected) in items.items():
             yield ROOT / folder / (name + ext), doc
             yield ROOT / folder / (name + ".expected.json"), expected
     for name, case in sketch_fixtures.solver_cases().items():
         yield ROOT / "cad-v2-solve" / (name + ".json"), case
+    for name, case in edge_fixtures.corners().items():
+        yield ROOT / "cad-v2-corners" / (name + ".json"), case
 
 
 def check():
@@ -326,6 +331,7 @@ def check():
     count = sum(not p.name.endswith(".expected.json") for p in wanted)
     print(f"ok: formulas match built meshes; {count} fixtures on disk are current")
     check_sketches.main()
+    check_edges.main()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,247 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "p1",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "p2",
+        "type": "point",
+        "x": 30,
+        "y": 0
+      },
+      {
+        "id": "p3",
+        "type": "point",
+        "x": 30,
+        "y": 10
+      },
+      {
+        "id": "p4",
+        "type": "point",
+        "x": 10,
+        "y": 10
+      },
+      {
+        "id": "p5",
+        "type": "point",
+        "x": 10,
+        "y": 20
+      },
+      {
+        "id": "p6",
+        "type": "point",
+        "x": 0,
+        "y": 20
+      },
+      {
+        "id": "l1",
+        "type": "line",
+        "a": "p1",
+        "b": "p2"
+      },
+      {
+        "id": "l2",
+        "type": "line",
+        "a": "p2",
+        "b": "p3"
+      },
+      {
+        "id": "l3",
+        "type": "line",
+        "a": "p3",
+        "b": "p4"
+      },
+      {
+        "id": "l4",
+        "type": "line",
+        "a": "p4",
+        "b": "p5"
+      },
+      {
+        "id": "l5",
+        "type": "line",
+        "a": "p5",
+        "b": "p6"
+      },
+      {
+        "id": "l6",
+        "type": "line",
+        "a": "p6",
+        "b": "p1"
+      }
+    ],
+    "constraints": []
+  },
+  "operation": {
+    "type": "fillet",
+    "lines": [
+      "l3",
+      "l4"
+    ],
+    "r": 3,
+    "segments": 4
+  },
+  "expected": {
+    "status": "done",
+    "sketch": {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 30,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 30,
+          "y": 10
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "x": 10,
+          "y": 20
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "x": 0,
+          "y": 20
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "t1"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "t2",
+          "b": "p5"
+        },
+        {
+          "id": "l5",
+          "type": "line",
+          "a": "p5",
+          "b": "p6"
+        },
+        {
+          "id": "l6",
+          "type": "line",
+          "a": "p6",
+          "b": "p1"
+        },
+        {
+          "id": "t1",
+          "type": "point",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "id": "t2",
+          "type": "point",
+          "x": 10,
+          "y": 13
+        },
+        {
+          "id": "m",
+          "type": "point",
+          "x": 13,
+          "y": 13
+        },
+        {
+          "id": "bend",
+          "type": "arc",
+          "center": "m",
+          "start": "t2",
+          "end": "t1",
+          "segments": 4
+        }
+      ],
+      "constraints": [
+        {
+          "id": "on1",
+          "type": "point_on",
+          "refs": [
+            "p4",
+            "l3"
+          ]
+        },
+        {
+          "id": "on2",
+          "type": "point_on",
+          "refs": [
+            "p4",
+            "l4"
+          ]
+        },
+        {
+          "id": "tan1",
+          "type": "tangent",
+          "refs": [
+            "l3",
+            "bend",
+            "t1"
+          ]
+        },
+        {
+          "id": "tan2",
+          "type": "tangent",
+          "refs": [
+            "l4",
+            "bend",
+            "t2"
+          ]
+        },
+        {
+          "id": "size",
+          "type": "radius",
+          "refs": [
+            "bend"
+          ],
+          "value": 3
+        }
+      ]
+    },
+    "dof": 12,
+    "redundant": [],
+    "derivation": "at (10, 10) of an L the arc bends the other way"
+  },
+  "then": []
+}

@@ -1,0 +1,118 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch",
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "s1",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 40,
+          "y": 30
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 0,
+          "y": 30
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p4",
+          "b": "p1"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "plate",
+      "type": "pad",
+      "sketch": "s1",
+      "h": 10
+    },
+    {
+      "id": "s2",
+      "type": "sketch",
+      "plane": "XY",
+      "offset": 10,
+      "entities": [
+        {
+          "id": "cc",
+          "type": "point",
+          "x": 20,
+          "y": 15
+        },
+        {
+          "id": "c",
+          "type": "circle",
+          "center": "cc",
+          "r": 6,
+          "segments": 12
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "tool",
+      "type": "pad",
+      "sketch": "s2",
+      "h": 1,
+      "h2": 12
+    },
+    {
+      "id": "mouth",
+      "type": "bevel",
+      "input": "tool",
+      "at": "mouth",
+      "d": 2
+    },
+    {
+      "id": "r",
+      "type": "subtract",
+      "inputs": [
+        "plate",
+        "mouth"
+      ]
+    }
+  ],
+  "root": "r"
+}

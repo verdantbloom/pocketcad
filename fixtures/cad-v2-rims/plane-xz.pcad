@@ -1,0 +1,108 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch",
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XZ",
+      "offset": 3,
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 30,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 30,
+          "y": 10
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "x": 10,
+          "y": 20
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "x": 0,
+          "y": 20
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p4",
+          "b": "p5"
+        },
+        {
+          "id": "l5",
+          "type": "line",
+          "a": "p5",
+          "b": "p6"
+        },
+        {
+          "id": "l6",
+          "type": "line",
+          "a": "p6",
+          "b": "p1"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 5,
+      "h2": 9
+    },
+    {
+      "id": "top",
+      "type": "bevel",
+      "input": "pad",
+      "at": "top",
+      "d": 1,
+      "d2": 4
+    }
+  ],
+  "root": "top"
+}

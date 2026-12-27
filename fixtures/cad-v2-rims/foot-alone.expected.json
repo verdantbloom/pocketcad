@@ -1,0 +1,17 @@
+{
+  "volume": 18584.453234757548,
+  "area": 5437.84501188061,
+  "bbox": [
+    [
+      -4,
+      -4,
+      -2
+    ],
+    [
+      44,
+      34,
+      12
+    ]
+  ],
+  "derivation": "wider below, narrowing to the drawn size 4 above the plane"
+}

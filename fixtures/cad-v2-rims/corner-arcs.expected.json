@@ -1,0 +1,17 @@
+{
+  "volume": 10777.683285159368,
+  "area": 3162.635804373379,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      40,
+      30,
+      10
+    ]
+  ],
+  "derivation": "corner arcs of radius 6 shrink to 2 with the same steps"
+}

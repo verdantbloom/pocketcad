@@ -1,0 +1,17 @@
+{
+  "volume": 3903.9042709737005,
+  "area": 1707.799223904591,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      30,
+      20,
+      10
+    ]
+  ],
+  "derivation": "five corners turn left and one right"
+}

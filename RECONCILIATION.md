@@ -47,6 +47,47 @@ SPEC.md had a one-page draft. These decisions close it. Names in the draft were 
 Left for later: revolve, sketch on a face, projected edges, splines, expressions, distance between two parallel
 lines or to a circle, and an angle of one line to the x axis (use a construction line).
 
+### Rounded and bevelled corners and edges (version 2, capability `rims`)
+
+All four apps make their own meshes for prisms and hand them to Manifold for booleans (cad-rust to a Rust port of
+it). None has a B-rep kernel. So the scope is what can be built exactly as a mesh, before any boolean.
+
+| Topic | Considered | Decision | Why |
+|---|---|---|---|
+| Sketch corners in the file | a corner entity, or plain entities | Plain entities and constraints | No format change; every reader of sketches opens the result |
+| Old corner point | delete it and drop its constraints, or keep it | Keep it, `point_on` both lines | Sizes to the corner survive, and degrees of freedom stay the same |
+| `equal`, `midpoint` on a cut line | drop, keep on the shorter line, or move to the full side | Move to a construction line along the full side | A square stays a square |
+| Corners with arcs | allow | Refuse | Needs another construction with several solutions; later |
+| Which solid edges | any edge by cutters and booleans; end outlines of prisms | Outlines of prisms, and the same at the sketch plane | See below |
+| Construction | cut the prism with tools, or stack moved outlines | Stack of sections | Exact points without a boolean; closed-form volume and area |
+| Edges of pockets and bosses | names of edges after a boolean | `mouth` and `foot` on the pad before the boolean | Needs no names that survive booleans, which are still provisional |
+| Reference to an edge | mesh index, pair of faces, or sketch entity | Entity id, or edge name of a primitive, plus `at` | Stable while the model is edited; a lost name is an error, never another edge |
+| Corners between edges | ball, mitre | Mitre | The planes and quarter cylinders really meet there while the upright edge is sharp; no extra surface |
+| Unselected neighbour | stop short, or run out | Run out through its plane | Follows from the same rule for corners |
+| Steps of a round | per full circle, or per quarter | Per quarter, 1..1024, points on the true curve | Like arcs: no rounding rule |
+| Too large | shrink to fit, drop edges, or error | `E_RIM` | A silently smaller rim is a wrong part |
+| When faults count | validation or evaluation | Evaluation, only when the root needs it | Changing a height or deleting a line must not make a file unopenable |
+| Which sections to test | all, or the widest | The widest, with the loops still inside each other as before | See below |
+| Two full rounds that meet (h/2 each) | join the levels, or refuse | Refuse | Equality of sums of doubles would differ between apps |
+| Names | `fillet`, `chamfer`, `dressup` | `round`, `bevel`, `rims` | The reserved names stay free for edges in general |
+
+**Why not edges in general.** A wedge cut along an edge is right only if its ends are right. In a trial with
+Manifold, on the top edge of a plate that ends against a taller block, a wedge 1 mm too long at that end removed
+44.5 instead of 40 mm3, because it cut into the block; one 0.0001 mm too short at the open end left a sliver there.
+So every end needs to know the faces that meet there, by names that survive booleans, and that is not settled.
+
+**Why the widest section is enough.** This is a test result, not a proof. Of 40,000 random outlines with random holes,
+insets and selected edges, 15,395 had a widest section without contact. In 15,335 of them the loops also lay inside
+each other as before, and none of those had a fault in any of 39 sections in between. In the other 60 a loop had
+passed through another one; all 60 had such a fault.
+
+**Tried on kernels**: the meshes of all valid `cad-v2-rims` fixtures, with their booleans, in Manifold 4.0.0
+(WebAssembly) and in manifold-rust 0.19.10. All came out closed, with volume and area within 1e-14 relative. The
+native Manifold 4.0.0 of cad-swift and cad-kotlin is the same version, but was not tried with these meshes.
+
+Left for later: corners between a line and an arc, corners that use up a line, ball corners, different sizes on
+edges that meet, and edges made by booleans.
+
 Where a track's own text differs, SPEC.md wins:
 
 - cad-node: inline coordinates, arcs given by angles, sub-points such as `e1.start`, the `plane` object, the

@@ -1,0 +1,17 @@
+{
+  "volume": 11406.0,
+  "area": 3539.0580079512683,
+  "bbox": [
+    [
+      -20,
+      -15,
+      0
+    ],
+    [
+      20,
+      15,
+      10
+    ]
+  ],
+  "derivation": "a round of one step is a bevel"
+}

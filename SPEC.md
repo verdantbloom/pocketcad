@@ -64,16 +64,20 @@ Every v1 document stays valid and evaluates identically. Writers emit the LOWEST
 represent the document. No app implements v2 before its own M0 passes the v1 fixtures.
 
 **Settled now** (first sketching round, capability `sketch`): `requires`, `ext`, `label`, the features `sketch`
-and `pad`, and everything from "Order of evaluation and errors" to "Solving" below. **Later**, drafts that may
-still change: `params` and `expr`, `revolve`, `solids2`, `pattern`, `datum`, `refs` (a sketch on a face),
-`mesh`, `exact`, `dressup`; and projected edges and splines, which have no draft yet.
+and `pad`, and everything from "Order of evaluation and errors" to "Solving" below. **Settled second**: the
+features `round` and `bevel` (capability `rims`), and "Rounding or bevelling a sketch corner", an editing
+operation that needs nothing new in the file. **Later**, drafts that may still change: `params` and `expr`,
+`revolve`, `solids2`, `pattern`, `datum`, `refs` (a sketch on a face), `mesh`, `exact`, `dressup`; and projected
+edges and splines, which have no draft yet.
 
 New top-level keys: `params`, `requires`, `ext`.
 
 - `requires`: capability names needed to evaluate the file. A reader missing one refuses the file and
   names it (`E_UNSUPPORTED`). Names: `expr`, `sketch`, `revolve`, `solids2`, `pattern`, `datum`, `refs`,
-  `mesh`, `exact`, `dressup`. New names are added only by editing this file. The key may be missing, which
-  means an empty list. A `sketch` or `pad` in a file that does not list `sketch` is `E_INVALID`.
+  `mesh`, `exact`, `dressup`, `rims`. New names are added only by editing this file. The key may be missing, which
+  means an empty list. A `sketch` or `pad` in a file that does not list `sketch` is `E_INVALID`, and so is a
+  `round` or `bevel` in one that does not list `rims`. Each name is listed for itself: a bevelled box needs only
+  `rims`, a bevelled pad both.
 - `ext`: private data keyed by track name. Never changes geometry; always preserved.
 - Any feature may carry `label` (display text).
 
@@ -104,6 +108,8 @@ Without `expr` in `requires`, a string in a numeric field is `E_INVALID`. An ent
 | plane | datum | origin, normal, x_dir |
 | sketch | sketch | plane, offset (default 0), entities, constraints (default []) |
 | pad | sketch | sketch, h, h2 (default 0): from -h2 to +h along the sketch normal |
+| round | rims | input, at, r, segments, and loops or sides: see "Rounded and bevelled rims" |
+| bevel | rims | input, at, d, d2 (default d), and loops or sides |
 | revolve | revolve | sketch, axis (sketch line id), angle, segments |
 | pattern_linear | pattern | input, direction, spacing, count |
 | pattern_polar | pattern | input, axis_origin, axis_dir, angle, count |
@@ -111,7 +117,7 @@ Without `expr` in `requires`, a string in a numeric field is `E_INVALID`. An ent
 | mesh | mesh | vertices, triangles: an embedded closed mesh |
 
 Cutting is always `subtract`. "Pocket" is a pad plus a subtract, presented as one step by the UI.
-Only `sketch` and `pad` are settled; the other rows are drafts for later.
+Only `sketch`, `pad`, `round` and `bevel` are settled; the other rows are drafts for later.
 All curves carry explicit `segments`; there is no tolerance-driven tessellation in the file.
 `exact` (true curved solids), `fillet`, `chamfer` and STEP import are reserved for tracks with a B-rep
 kernel. Their exact fields are fixed here when the first track has one working.
@@ -314,6 +320,128 @@ row per residual, with the arc rows and both `fix` rows. Divide each row by its 
   1e-4 is conflicting. This names all that take part, not only the last one added.
 - Arc equations belong to no constraint and are never listed.
 
+### Rounding or bevelling a sketch corner
+
+An app's fillet and chamfer tools for a sketch make ordinary entities and constraints. Nothing in the file marks
+them, no capability is needed, and any reader of sketches opens the result.
+
+The operation names two lines, L1 and L2, and a fillet radius r with `segments`, or chamfer lengths d along L1
+and d2 along L2 (default d). E1 and E2 are the ends of L1 and L2 at the corner: one point id, or two ids that a
+driving `coincident` joins directly. u1 and u2 are the unit vectors from the corner to the other end of each line.
+
+It is **refused**, and nothing changes, for the first of these reasons that applies:
+
+| reason | when |
+|---|---|
+| locked | the sketch holds a constraint of unknown type |
+| unsolved | the stored coordinates do not satisfy the constraints; solve first |
+| corner | L1 or L2 is not a line or is construction; they do not share exactly one corner as above (ends that are only close do not count); or another curve that is not construction ends in E1 or E2 |
+| angle | \|u1 x u2\| < sin 1 degree: the lines are nearly in line, or folded back |
+| size | r, d, d2 or a setback is <= 1e-6 mm, or a line would keep <= 1e-6 mm. A corner cannot use up a whole line |
+| tangent | a `tangent` with three refs names E1 or E2 as its joint together with L1 or L2 |
+
+The setback of a fillet is t = r * (1 + u1 . u2) / |u1 x u2| on both lines, which is r / tan(half the angle).
+
+1. **New points** T1 = E1 + t * u1 and T2 = E1 + t * u2 (chamfer: d and d2 instead of t). L1 ends in T1 instead of
+   E1, L2 in T2 instead of E2. Both keep their id, their direction from `a` to `b` and their other end.
+2. **The corner points stay**, with their coordinates, and get `point_on` [E1, L1] and `point_on` [E2, L2].
+3. **Fillet**: a centre point C, r away from both lines on the inner side; an arc around C, from T1 to T2 if
+   u1 x u2 < 0, else from T2 to T1; `tangent` [L1, arc, T1], `tangent` [L2, arc, T2] and `radius` [arc] = r.
+   **Chamfer**: a line from T1 to T2; `distance` [E1, T1] = d and `distance` [E2, T2] = d2.
+4. **`equal` and `midpoint` that name L1 or L2**, driving or not, now name a new construction line instead: the
+   full side, from L's old `a` to its old `b`. It is made only for a line that needs it.
+
+Every other constraint stays as it is. So a size measured to the corner is still measured to the sharp corner,
+`fix` still holds it, and `horizontal`, `angle` and the like see the same infinite lines. No old point moves, all
+residuals are met without solving, and the **degrees of freedom and the redundant constraints are the same as
+before**: the new sizes are driving, so they add no freedom.
+
+A later edit of a size is an ordinary solve. Whether the new curve hits something else is not checked here; a pad
+of such a sketch is `E_PROFILE`.
+
+### Rounded and bevelled rims (`rims`)
+
+    { "id": "r1", "type": "round", "input": "pad1", "at": "top", "r": 2, "segments": 6 }
+    { "id": "b1", "type": "bevel", "input": "r1", "at": "bottom", "d": 1, "d2": 3, "sides": ["l1", "l2"] }
+
+These treat the outline of a **prism** where its walls meet an end face, or where they pass the sketch plane. The
+result is a solid like any other. `fillet` and `chamfer` stay reserved for edges in general.
+
+- `input` is an earlier `box`, `cylinder`, `extrude` or `pad`, or an earlier `round` or `bevel`. That makes a chain
+  down to one prism. Any other input, a transform or a boolean too, is `E_INVALID`. Treat edges first, move and
+  combine afterwards. The input stays usable by itself.
+- `at` is one of these. Widths are those of the material: under `top` a hole gets wider, under `mouth` narrower.
+
+| `at` | where | the solid |
+|---|---|---|
+| top | the end at +h of a pad; z = h, or the box's z+ | gets narrower towards the end |
+| bottom | the end at -h2 of a pad; z = 0 | gets narrower towards the end |
+| mouth | the sketch plane of a pad | gets wider from below up to the plane, and stays so up to +h |
+| foot | the sketch plane of a pad | gets wider from above down to the plane, and stays so down to -h2 |
+
+- **Pockets and bosses.** Subtracting a pad with a `mouth` rounds or bevels the opening of a pocket whose sketch
+  lies on the face. Rounding the `bottom` of a pocket's pad rounds the inner edge of its floor. A union with a pad
+  that has a `foot` fills the inner edge around a boss.
+- One chain may hold `top` or `mouth`, not both; `bottom` or `foot`, not both; and not `mouth` with `foot`. Only a
+  pad has `mouth` and `foot`. Everything else is `E_INVALID`.
+- `r`, `d` and `d2` are > 0. d and r are measured into the end face, d2 along the wall. `segments` is required,
+  1..1024, and counts the steps of the quarter circle.
+- `loops` or `sides`, not both, choose edges; without them all loops are taken. Each is a non-empty list of
+  different strings. `loops`, for pads only, takes every whole loop that has one of the named entities in it.
+  `sides` takes single walls, by the names of the face table without `side:`: an entity id for a pad; "0", "1",
+  ... for an extrude, where edge k runs from point k to the next **in the list as written**; `x-` `x+` `y-` `y+` for
+  a box; `side` for a cylinder. An arc or circle is one side.
+- **Prefer `loops` for whole outlines**: it still fits after a corner of the sketch has been rounded, when `sides`
+  would leave out the new arc.
+
+**Sections.** Turn every loop of the prism so that the material is on its left. An inset x moves the line of an
+edge to the left by x, a negative x to the right. Selected edges take the inset, the others 0. Each corner goes to
+the point where the moved lines of its two edges meet. For unit directions u1 and u2 of the edges before and after
+corner p, their left normals n = (-u.y, u.x), and their insets x1 and x2, that point is
+
+    p + x1 * (n1 + n2) / (1 + n1 . n2)            if x1 = x2; also right for edges that are in line
+    p + (x1 * u2 - x2 * u1) / (u1 x u2)           otherwise
+
+This is the **corner rule**: neighbouring rims meet in a mitre, and a rim whose neighbour is not selected runs out
+through the plane of that neighbour. There are no ball corners.
+
+**Levels.** Let y be the distance from the end face (for mouth and foot from the sketch plane) towards the
+untreated middle. The rim is made of straight pieces between these (inset, y):
+
+- bevel: (0, d2), (d, 0)
+- round, n = `segments`: (r * (1 - cos(90*k/n)), r * (1 - sin(90*k/n))) for k = 0..n
+
+For `mouth` and `foot` the inset is negated, and past the plane it stays at its last value.
+
+**Solid.** One section at every level, one flat four-sided face per edge between neighbouring sections, and the
+first and last section as end faces. All rims of a chain are applied together to the prism, so their order means
+nothing. The two end faces need **separate triangulations**: the triangles of one section can overlap in another.
+
+**Faults** when the root needs the feature, in this order. A document that has them opens and can be saved.
+
+1. The sketch has no profile: `E_PROFILE`.
+2. A name in `loops` or `sides` is no edge of the outline, for example because the line was deleted or is
+   construction now: `E_BROKEN_REF`. Never treat the others alone.
+3. The rims do not fit: `E_RIM`, naming the round or bevel. They fit when
+   - no loop has two rims at the same end (different loops may have different ones);
+   - more than 1e-6 mm of untreated wall is left between the two rims, or between a rim and the far end. So two
+     rounds of h/2 do not fit;
+   - no selected edge runs straight on, |u1 x u2| <= 1e-6, into one that is not selected;
+   - the **widest section** of each treated end, the one with the full insets, is still the same outline: every edge
+     runs in its old direction and is longer than 1e-6 mm, step 5 of "Profiles" holds, and each loop lies inside
+     the same other loops as before. The last point catches a hole that has passed right through a thin wall. The
+     sections between need no test.
+
+So a corner arc must have more radius than an inward rim on it, and a side that joins an arc smoothly cannot be
+treated without the arc.
+
+**Not covered**, because no rule gave the right answer in every case: edges that a boolean made (except by `mouth`,
+`foot` and a pocket's `bottom`), edges of spheres, edges after a transform, different sizes on edges that meet, and
+ball corners. The upright edges of a pad are done in its sketch; those of a box need a pad instead of the box.
+
+Face names, as provisional as the table below: the faces of a rim belong to the `round` or `bevel` and are called
+`rim:<side>`; all others keep the name they have on the prism.
+
 ### Face references (`refs`, later)
 
     { "feature": "pad1", "face": "top", "hint": { "point": [x,y,z], "normal": [x,y,z] } }
@@ -346,7 +474,7 @@ Fixtures avoid solids that touch only along an edge, at a point or on coplanar f
 
 ### Version 2
 
-Two more folders, separate so that apps with version 1 only still pass.
+More folders, each separate so that apps without the capability still pass.
 
 **`fixtures/cad-v2/`**, for cores with the `sketch` capability: laid out and judged like `fixtures/cad/`, plus
 `area`, the surface area of the whole solid, within 1e-3 relative. `error` is the code only; the wording is up
@@ -364,8 +492,20 @@ is solved as stored), `edit`, and `expected`.
   `unchanged` true nothing needed solving: all numbers are listed and must be exactly the stored ones.
 - `conflicting`: the solver reports failure, leaves the coordinates alone, and `conflicting` matches as a set.
 
-`tools/check_sketches.py` is a small reader and solver written from this file, which checks every version 2
-fixture. It is a reference to read, not an app: it is slow, and evaluates only what the fixtures need.
+**`fixtures/cad-v2-rims/`**, for cores with the `rims` capability: laid out and judged like `fixtures/cad-v2/`.
+
+**`fixtures/cad-v2-corners/`**, for apps that round or bevel sketch corners. One file per case: `sketch`,
+`operation` (`type` `fillet` or `chamfer`, `lines` [L1, L2], and `r` with `segments`, or `d` and perhaps `d2`), and
+`expected`.
+
+- `expected.status` is `refused` with a `reason` from the table, or `done` with the resulting `sketch`, its `dof` and
+  `redundant`. Old ids and coordinates must match exactly. Ids and order of new things are free: match new points by
+  place within 1e-9 mm, and other new things by type, refs and numbers.
+- `then` lists edits of the resulting sketch, each with an `edit` and an `expected` as in `cad-v2-solve`.
+
+`tools/check_edges.py` is the reference reader for these two folders. `tools/check_sketches.py` is a small reader
+and solver written from this file, which checks `cad-v2` and `cad-v2-solve`. Both are references to read, not apps:
+they are slow, and evaluate only what the fixtures need.
 
 ### STL
 

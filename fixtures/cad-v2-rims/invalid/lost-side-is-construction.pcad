@@ -1,0 +1,91 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch",
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 40,
+          "y": 30
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 0,
+          "y": 30
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p4",
+          "b": "p1"
+        },
+        {
+          "id": "x",
+          "type": "line",
+          "a": "p1",
+          "b": "p3",
+          "construction": true
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 10
+    },
+    {
+      "id": "top",
+      "type": "bevel",
+      "input": "pad",
+      "at": "top",
+      "d": 2,
+      "sides": [
+        "x"
+      ]
+    }
+  ],
+  "root": "top"
+}

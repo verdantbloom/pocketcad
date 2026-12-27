@@ -1,0 +1,26 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "cyl",
+      "type": "cylinder",
+      "r": 10,
+      "h": 12,
+      "segments": 32
+    },
+    {
+      "id": "top",
+      "type": "round",
+      "input": "cyl",
+      "at": "top",
+      "r": 4,
+      "segments": 6
+    }
+  ],
+  "root": "top"
+}

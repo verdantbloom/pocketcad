@@ -1,0 +1,17 @@
+{
+  "volume": 11730.666666666666,
+  "area": 3629.3523804664974,
+  "bbox": [
+    [
+      -20,
+      -15,
+      0
+    ],
+    [
+      20,
+      15,
+      10
+    ]
+  ],
+  "derivation": "unknown fields are ignored and preserved"
+}

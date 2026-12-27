@@ -1,0 +1,165 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch",
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 34,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 40,
+          "y": 6
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 40,
+          "y": 24
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "x": 34,
+          "y": 30
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "x": 6,
+          "y": 30
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "x": 0,
+          "y": 24
+        },
+        {
+          "id": "p8",
+          "type": "point",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "id": "c1",
+          "type": "point",
+          "x": 34,
+          "y": 6
+        },
+        {
+          "id": "c2",
+          "type": "point",
+          "x": 34,
+          "y": 24
+        },
+        {
+          "id": "c3",
+          "type": "point",
+          "x": 6,
+          "y": 24
+        },
+        {
+          "id": "c4",
+          "type": "point",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p5",
+          "b": "p6"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p7",
+          "b": "p8"
+        },
+        {
+          "id": "a1",
+          "type": "arc",
+          "center": "c1",
+          "start": "p2",
+          "end": "p3",
+          "segments": 4
+        },
+        {
+          "id": "a2",
+          "type": "arc",
+          "center": "c2",
+          "start": "p4",
+          "end": "p5",
+          "segments": 4
+        },
+        {
+          "id": "a3",
+          "type": "arc",
+          "center": "c3",
+          "start": "p6",
+          "end": "p7",
+          "segments": 4
+        },
+        {
+          "id": "a4",
+          "type": "arc",
+          "center": "c4",
+          "start": "p8",
+          "end": "p1",
+          "segments": 4
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 10
+    },
+    {
+      "id": "top",
+      "type": "round",
+      "input": "pad",
+      "at": "top",
+      "r": 3,
+      "segments": 4,
+      "sides": [
+        "l1"
+      ]
+    }
+  ],
+  "root": "top"
+}

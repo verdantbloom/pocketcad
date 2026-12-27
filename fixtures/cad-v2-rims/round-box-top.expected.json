@@ -1,0 +1,17 @@
+{
+  "volume": 11716.302669948715,
+  "area": 3609.7479966819337,
+  "bbox": [
+    [
+      -20,
+      -15,
+      0
+    ],
+    [
+      20,
+      15,
+      10
+    ]
+  ],
+  "derivation": "four frusta; their corners lie on the quarter circle of radius 3"
+}

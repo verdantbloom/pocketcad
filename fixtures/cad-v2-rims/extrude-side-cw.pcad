@@ -1,0 +1,52 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "e",
+      "type": "extrude",
+      "points": [
+        [
+          10,
+          20
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          30,
+          10
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          20
+        ]
+      ],
+      "h": 10
+    },
+    {
+      "id": "top",
+      "type": "bevel",
+      "input": "e",
+      "at": "top",
+      "d": 3,
+      "sides": [
+        "1"
+      ]
+    }
+  ],
+  "root": "top"
+}

@@ -1,0 +1,17 @@
+{
+  "volume": 12290.666666666666,
+  "area": 4234.607214462436,
+  "bbox": [
+    [
+      -2,
+      -2,
+      -10
+    ],
+    [
+      42,
+      32,
+      0
+    ]
+  ],
+  "derivation": "h may be 0: the pad then ends at its widest"
+}

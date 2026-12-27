@@ -1,0 +1,17 @@
+{
+  "volume": 3542.0192138650905,
+  "area": 1260.687598977927,
+  "bbox": [
+    [
+      -10.0,
+      -10.0,
+      0
+    ],
+    [
+      10,
+      10,
+      12
+    ]
+  ],
+  "derivation": "smaller 32-gons, flat sides moved by the inset"
+}

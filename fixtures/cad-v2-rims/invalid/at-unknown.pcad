@@ -1,0 +1,25 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "box",
+      "type": "box",
+      "x": 40,
+      "y": 30,
+      "z": 10
+    },
+    {
+      "id": "z+",
+      "type": "bevel",
+      "input": "box",
+      "at": "z+",
+      "d": 2
+    }
+  ],
+  "root": "z+"
+}

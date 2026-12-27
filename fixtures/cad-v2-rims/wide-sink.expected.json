@@ -1,0 +1,17 @@
+{
+  "volume": 11321.87371835257,
+  "area": 3904.4409158457047,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      40,
+      30,
+      10
+    ]
+  ],
+  "derivation": "the top face needs triangles of its own: those of the bottom face would overlap there"
+}

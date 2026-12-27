@@ -1,0 +1,17 @@
+{
+  "volume": 26276.770049756506,
+  "area": 9325.018821148695,
+  "bbox": [
+    [
+      -30,
+      -30,
+      0
+    ],
+    [
+      30,
+      30,
+      10
+    ]
+  ],
+  "derivation": "solid loops shrink, holes grow, at every depth"
+}

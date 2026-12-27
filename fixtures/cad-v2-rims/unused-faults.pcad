@@ -1,0 +1,36 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "box",
+      "type": "box",
+      "x": 40,
+      "y": 30,
+      "z": 10
+    },
+    {
+      "id": "top",
+      "type": "round",
+      "input": "box",
+      "at": "top",
+      "r": 99,
+      "segments": 4
+    },
+    {
+      "id": "lost",
+      "type": "bevel",
+      "input": "box",
+      "at": "bottom",
+      "d": 1,
+      "sides": [
+        "nowhere"
+      ]
+    }
+  ],
+  "root": "box"
+}

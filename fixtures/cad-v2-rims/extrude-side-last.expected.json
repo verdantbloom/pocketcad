@@ -1,0 +1,17 @@
+{
+  "volume": 3910.0,
+  "area": 1755.8528137423857,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      30,
+      20,
+      10
+    ]
+  ],
+  "derivation": "the closing edge, from the last point to the first"
+}

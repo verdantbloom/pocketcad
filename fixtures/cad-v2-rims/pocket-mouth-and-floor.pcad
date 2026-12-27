@@ -1,0 +1,241 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch",
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "s1",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 40,
+          "y": 30
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 0,
+          "y": 30
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p4",
+          "b": "p1"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "plate",
+      "type": "pad",
+      "sketch": "s1",
+      "h": 10
+    },
+    {
+      "id": "s2",
+      "type": "sketch",
+      "plane": "XY",
+      "offset": 10,
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 27,
+          "y": 7
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 32,
+          "y": 12
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 32,
+          "y": 18
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "x": 27,
+          "y": 23
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "x": 13,
+          "y": 23
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "x": 8,
+          "y": 18
+        },
+        {
+          "id": "p8",
+          "type": "point",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "id": "c1",
+          "type": "point",
+          "x": 27,
+          "y": 12
+        },
+        {
+          "id": "c2",
+          "type": "point",
+          "x": 27,
+          "y": 18
+        },
+        {
+          "id": "c3",
+          "type": "point",
+          "x": 13,
+          "y": 18
+        },
+        {
+          "id": "c4",
+          "type": "point",
+          "x": 13,
+          "y": 12
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p5",
+          "b": "p6"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p7",
+          "b": "p8"
+        },
+        {
+          "id": "a1",
+          "type": "arc",
+          "center": "c1",
+          "start": "p2",
+          "end": "p3",
+          "segments": 4
+        },
+        {
+          "id": "a2",
+          "type": "arc",
+          "center": "c2",
+          "start": "p4",
+          "end": "p5",
+          "segments": 4
+        },
+        {
+          "id": "a3",
+          "type": "arc",
+          "center": "c3",
+          "start": "p6",
+          "end": "p7",
+          "segments": 4
+        },
+        {
+          "id": "a4",
+          "type": "arc",
+          "center": "c4",
+          "start": "p8",
+          "end": "p1",
+          "segments": 4
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "tool",
+      "type": "pad",
+      "sketch": "s2",
+      "h": 1,
+      "h2": 7
+    },
+    {
+      "id": "bottom",
+      "type": "round",
+      "input": "tool",
+      "at": "bottom",
+      "r": 3,
+      "segments": 5
+    },
+    {
+      "id": "mouth",
+      "type": "bevel",
+      "input": "bottom",
+      "at": "mouth",
+      "d": 1
+    },
+    {
+      "id": "r",
+      "type": "subtract",
+      "inputs": [
+        "plate",
+        "mouth"
+      ]
+    }
+  ],
+  "root": "r"
+}

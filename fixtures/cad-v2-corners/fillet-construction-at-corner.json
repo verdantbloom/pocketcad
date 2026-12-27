@@ -1,0 +1,350 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "o",
+        "type": "point",
+        "x": 20,
+        "y": 15
+      },
+      {
+        "id": "p1",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "p2",
+        "type": "point",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "p3",
+        "type": "point",
+        "x": 40,
+        "y": 30
+      },
+      {
+        "id": "p4",
+        "type": "point",
+        "x": 0,
+        "y": 30
+      },
+      {
+        "id": "l1",
+        "type": "line",
+        "a": "p1",
+        "b": "p2"
+      },
+      {
+        "id": "l2",
+        "type": "line",
+        "a": "p2",
+        "b": "p3"
+      },
+      {
+        "id": "l3",
+        "type": "line",
+        "a": "p3",
+        "b": "p4"
+      },
+      {
+        "id": "l4",
+        "type": "line",
+        "a": "p4",
+        "b": "p1"
+      },
+      {
+        "id": "diagonal",
+        "type": "line",
+        "a": "p1",
+        "b": "p3",
+        "construction": true
+      }
+    ],
+    "constraints": [
+      {
+        "id": "h1",
+        "type": "horizontal",
+        "refs": [
+          "l1"
+        ]
+      },
+      {
+        "id": "v2",
+        "type": "vertical",
+        "refs": [
+          "l2"
+        ]
+      },
+      {
+        "id": "h3",
+        "type": "horizontal",
+        "refs": [
+          "l3"
+        ]
+      },
+      {
+        "id": "v4",
+        "type": "vertical",
+        "refs": [
+          "l4"
+        ]
+      },
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "o"
+        ]
+      },
+      {
+        "id": "middle",
+        "type": "symmetric",
+        "refs": [
+          "p1",
+          "p3",
+          "o"
+        ]
+      },
+      {
+        "id": "width",
+        "type": "distance",
+        "refs": [
+          "p1",
+          "p2"
+        ],
+        "value": 40
+      },
+      {
+        "id": "height",
+        "type": "distance",
+        "refs": [
+          "p2",
+          "p3"
+        ],
+        "value": 30
+      }
+    ]
+  },
+  "operation": {
+    "type": "fillet",
+    "lines": [
+      "l2",
+      "l3"
+    ],
+    "r": 5,
+    "segments": 8
+  },
+  "expected": {
+    "status": "done",
+    "sketch": {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "o",
+          "type": "point",
+          "x": 20,
+          "y": 15
+        },
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 40,
+          "y": 30
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 0,
+          "y": 30
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "t1"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "t2",
+          "b": "p4"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p4",
+          "b": "p1"
+        },
+        {
+          "id": "diagonal",
+          "type": "line",
+          "a": "p1",
+          "b": "p3",
+          "construction": true
+        },
+        {
+          "id": "t1",
+          "type": "point",
+          "x": 40,
+          "y": 25
+        },
+        {
+          "id": "t2",
+          "type": "point",
+          "x": 35,
+          "y": 30
+        },
+        {
+          "id": "m",
+          "type": "point",
+          "x": 35,
+          "y": 25
+        },
+        {
+          "id": "bend",
+          "type": "arc",
+          "center": "m",
+          "start": "t1",
+          "end": "t2",
+          "segments": 8
+        }
+      ],
+      "constraints": [
+        {
+          "id": "h1",
+          "type": "horizontal",
+          "refs": [
+            "l1"
+          ]
+        },
+        {
+          "id": "v2",
+          "type": "vertical",
+          "refs": [
+            "l2"
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "horizontal",
+          "refs": [
+            "l3"
+          ]
+        },
+        {
+          "id": "v4",
+          "type": "vertical",
+          "refs": [
+            "l4"
+          ]
+        },
+        {
+          "id": "fix",
+          "type": "fix",
+          "refs": [
+            "o"
+          ]
+        },
+        {
+          "id": "middle",
+          "type": "symmetric",
+          "refs": [
+            "p1",
+            "p3",
+            "o"
+          ]
+        },
+        {
+          "id": "width",
+          "type": "distance",
+          "refs": [
+            "p1",
+            "p2"
+          ],
+          "value": 40
+        },
+        {
+          "id": "height",
+          "type": "distance",
+          "refs": [
+            "p2",
+            "p3"
+          ],
+          "value": 30
+        },
+        {
+          "id": "on1",
+          "type": "point_on",
+          "refs": [
+            "p3",
+            "l2"
+          ]
+        },
+        {
+          "id": "on2",
+          "type": "point_on",
+          "refs": [
+            "p3",
+            "l3"
+          ]
+        },
+        {
+          "id": "tan1",
+          "type": "tangent",
+          "refs": [
+            "l2",
+            "bend",
+            "t1"
+          ]
+        },
+        {
+          "id": "tan2",
+          "type": "tangent",
+          "refs": [
+            "l3",
+            "bend",
+            "t2"
+          ]
+        },
+        {
+          "id": "size",
+          "type": "radius",
+          "refs": [
+            "bend"
+          ],
+          "value": 5
+        }
+      ]
+    },
+    "dof": 0,
+    "redundant": [],
+    "derivation": "construction lines and constraints stay on the corner point"
+  },
+  "then": []
+}

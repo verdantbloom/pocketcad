@@ -1,0 +1,17 @@
+{
+  "volume": 10567.552407519344,
+  "area": 3747.714784822524,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      40,
+      30,
+      10
+    ]
+  ],
+  "derivation": "without `loops` or `sides` the hole is bevelled too, and widens"
+}

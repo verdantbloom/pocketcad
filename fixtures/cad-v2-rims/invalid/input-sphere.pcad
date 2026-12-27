@@ -1,0 +1,24 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "ball",
+      "type": "sphere",
+      "r": 10,
+      "segments": 8
+    },
+    {
+      "id": "top",
+      "type": "bevel",
+      "input": "ball",
+      "at": "top",
+      "d": 2
+    }
+  ],
+  "root": "top"
+}

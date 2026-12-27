@@ -1,0 +1,71 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "p1",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "p2",
+        "type": "point",
+        "x": 20,
+        "y": -0.1
+      },
+      {
+        "id": "p3",
+        "type": "point",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "p4",
+        "type": "point",
+        "x": 40,
+        "y": 30
+      },
+      {
+        "id": "l1",
+        "type": "line",
+        "a": "p1",
+        "b": "p2"
+      },
+      {
+        "id": "l2",
+        "type": "line",
+        "a": "p2",
+        "b": "p3"
+      },
+      {
+        "id": "l3",
+        "type": "line",
+        "a": "p3",
+        "b": "p4"
+      },
+      {
+        "id": "l4",
+        "type": "line",
+        "a": "p4",
+        "b": "p1"
+      }
+    ],
+    "constraints": []
+  },
+  "operation": {
+    "type": "fillet",
+    "lines": [
+      "l1",
+      "l2"
+    ],
+    "r": 1,
+    "segments": 8
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "angle"
+  }
+}

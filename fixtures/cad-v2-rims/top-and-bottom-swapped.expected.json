@@ -1,0 +1,17 @@
+{
+  "volume": 11380.110238423626,
+  "area": 3434.326241509946,
+  "bbox": [
+    [
+      -20,
+      -15,
+      0
+    ],
+    [
+      20,
+      15,
+      10
+    ]
+  ],
+  "derivation": "the order of the chain changes nothing"
+}

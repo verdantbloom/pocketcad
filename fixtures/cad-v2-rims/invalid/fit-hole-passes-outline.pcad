@@ -1,0 +1,129 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch",
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": -10,
+          "y": -10
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 10,
+          "y": -10
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": -10,
+          "y": 10
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p4",
+          "b": "p1"
+        },
+        {
+          "id": "q1",
+          "type": "point",
+          "x": -9,
+          "y": -9
+        },
+        {
+          "id": "q2",
+          "type": "point",
+          "x": 9,
+          "y": -9
+        },
+        {
+          "id": "q3",
+          "type": "point",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "id": "q4",
+          "type": "point",
+          "x": -9,
+          "y": 9
+        },
+        {
+          "id": "m1",
+          "type": "line",
+          "a": "q1",
+          "b": "q2"
+        },
+        {
+          "id": "m2",
+          "type": "line",
+          "a": "q2",
+          "b": "q3"
+        },
+        {
+          "id": "m3",
+          "type": "line",
+          "a": "q3",
+          "b": "q4"
+        },
+        {
+          "id": "m4",
+          "type": "line",
+          "a": "q4",
+          "b": "q1"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 10
+    },
+    {
+      "id": "top",
+      "type": "bevel",
+      "input": "pad",
+      "at": "top",
+      "d": 2
+    }
+  ],
+  "root": "top"
+}

@@ -1,0 +1,47 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch",
+    "rims"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "cc",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "c",
+          "type": "circle",
+          "center": "cc",
+          "r": 6,
+          "segments": 12
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 3,
+      "h2": 8
+    },
+    {
+      "id": "mouth",
+      "type": "bevel",
+      "input": "pad",
+      "at": "mouth",
+      "d": 2
+    }
+  ],
+  "root": "mouth"
+}

@@ -28,8 +28,9 @@ Each app is its own repo, included here as a submodule:
 - [RECONCILIATION.md](RECONCILIATION.md): how the eight proposals were settled, and what each track must change
 - `fixtures/`: documents with expected results that every core must pass
 - `fixtures/cad-v2`, `fixtures/cad-v2-solve`: the same for sketches and pads (format version 2)
-- `tools/make_fixtures.py`: writes the fixtures; `--check` verifies them, the version 2 ones also with a separate
-  small reader and solver, `tools/check_sketches.py`
+- `fixtures/cad-v2-rims`, `fixtures/cad-v2-corners`: rounded and bevelled edges of solids, and corners of sketches
+- `tools/make_fixtures.py`: writes the fixtures; `--check` verifies them, the version 2 ones also with separate
+  small readers and a solver, `tools/check_sketches.py` and `tools/check_edges.py`
 
 The two format files win over anything in a track folder. Each track's SHARED.md is its original proposal,
 kept for the record. RESEARCH.md holds sources and marks what was not verified.
@@ -37,7 +38,8 @@ kept for the record. RESEARCH.md holds sources and marks what was not verified.
 ## Not settled
 
 - Building the iOS apps needs macOS. The Swift cores can be built and tested on Linux.
-- Fillets and STEP are planned only in cad-node; the other CAD tracks use mesh kernels.
+- Rounding and bevelling is settled for sketch corners and for the outlines of prisms. Fillets on edges in general,
+  and STEP, are planned only in cad-node; the other CAD tracks use mesh kernels.
 
 ## Licence
 

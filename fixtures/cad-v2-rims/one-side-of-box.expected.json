@@ -1,0 +1,17 @@
+{
+  "volume": 11890.820393249936,
+  "area": 3740.442717598273,
+  "bbox": [
+    [
+      -20,
+      -15,
+      0
+    ],
+    [
+      20,
+      15,
+      10
+    ]
+  ],
+  "derivation": "one long edge; its neighbours only get shorter"
+}

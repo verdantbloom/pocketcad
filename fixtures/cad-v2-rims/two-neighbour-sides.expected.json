@@ -1,0 +1,17 @@
+{
+  "volume": 11461.333333333332,
+  "area": 3613.3523804664974,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      40,
+      30,
+      10
+    ]
+  ],
+  "derivation": "(40-x)*(30-x): mitred where the two meet, open at the other ends"
+}
