@@ -7,9 +7,10 @@ Try them in the browser:
 - CAD: https://cad.verdantbloom.bar (TypeScript), https://cad-rust.verdantbloom.bar (Rust)
 - Mesh modeling: https://mesh.verdantbloom.bar (TypeScript), https://mesh-rust.verdantbloom.bar (Rust)
 
-Status: first versions of seven apps are built and pass the shared fixtures for their family; mesh-swift is in
-progress. cad-node and cad-rust edit, save and export STL. cad-kotlin and cad-swift are viewers with STL export; no
-editing yet. mesh-node, mesh-rust and mesh-kotlin edit, save and export GLB.
+Status: first versions of all eight apps are built and pass the shared fixtures for their family.
+cad-node and cad-rust edit, save and export STL. cad-kotlin and cad-swift are viewers with STL export; no
+editing yet. mesh-node, mesh-rust, mesh-kotlin and mesh-swift edit, save and export GLB. The two Swift apps
+have only run in the Simulator, not on a real iPhone or iPad.
 
 | | Browser, TypeScript | Browser, Rust + WASM | iPhone/iPad, Swift | Android, Kotlin |
 |---|---|---|---|---|
