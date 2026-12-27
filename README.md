@@ -4,8 +4,9 @@ Free, open source 3D tools for the browser and the phone. Two apps, four impleme
 
 Try the browser CAD app: https://cad.verdantbloom.bar
 
-Status: the first milestone of cad-node (view, edit, save, STL export) and cad-kotlin (view, open, STL
-export; no editing yet) is built and passes all 37 shared CAD fixtures. The other six are specifications only.
+Status: first versions of five apps are built and pass the shared fixtures for their family.
+cad-node and cad-rust edit, save and export STL. cad-kotlin and cad-swift are viewers with STL export; no
+editing yet. mesh-node edits, saves and exports GLB. mesh-rust, mesh-swift and mesh-kotlin are specifications only.
 
 | | Browser, TypeScript | Browser, Rust + WASM | iPhone/iPad, Swift | Android, Kotlin |
 |---|---|---|---|---|
