@@ -2,11 +2,14 @@
 
 Free, open source 3D tools for the browser and the phone. Two apps, four implementations each.
 
-Try the browser CAD app: https://cad.verdantbloom.bar
+Try them in the browser:
 
-Status: first versions of five apps are built and pass the shared fixtures for their family.
-cad-node and cad-rust edit, save and export STL. cad-kotlin and cad-swift are viewers with STL export; no
-editing yet. mesh-node edits, saves and exports GLB. mesh-rust, mesh-swift and mesh-kotlin are specifications only.
+- CAD: https://cad.verdantbloom.bar (TypeScript), https://cad-rust.verdantbloom.bar (Rust)
+- Mesh modeling: https://mesh.verdantbloom.bar (TypeScript), https://mesh-rust.verdantbloom.bar (Rust)
+
+Status: first versions of seven apps are built and pass the shared fixtures for their family; mesh-swift is in
+progress. cad-node and cad-rust edit, save and export STL. cad-kotlin and cad-swift are viewers with STL export; no
+editing yet. mesh-node, mesh-rust and mesh-kotlin edit, save and export GLB.
 
 | | Browser, TypeScript | Browser, Rust + WASM | iPhone/iPad, Swift | Android, Kotlin |
 |---|---|---|---|---|
