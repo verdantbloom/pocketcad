@@ -2,6 +2,8 @@
 
 Free, open source 3D tools for the browser and the phone. Two apps, four implementations each.
 
+Try the browser CAD app: https://cad.verdantbloom.bar
+
 Status: the first milestone of cad-node (view, edit, save, STL export) and cad-kotlin (view, open, STL
 export; no editing yet) is built and passes all 37 shared CAD fixtures. The other six are specifications only.
 
