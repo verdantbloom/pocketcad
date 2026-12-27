@@ -1,0 +1,13 @@
+{
+  "format": "pocketcad",
+  "version": 1,
+  "name": "fixture",
+  "features": [
+    {
+      "id": "u",
+      "type": "union",
+      "inputs": []
+    }
+  ],
+  "root": "u"
+}

@@ -1,0 +1,31 @@
+{
+  "format": "pocketcad",
+  "version": 1,
+  "name": "fixture",
+  "features": [
+    {
+      "id": "e",
+      "type": "extrude",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "h": 5
+    }
+  ],
+  "root": "e"
+}

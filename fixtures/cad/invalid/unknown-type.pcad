@@ -1,0 +1,12 @@
+{
+  "format": "pocketcad",
+  "version": 1,
+  "name": "fixture",
+  "features": [
+    {
+      "id": "a",
+      "type": "teapot"
+    }
+  ],
+  "root": "a"
+}

@@ -1,0 +1,14 @@
+{
+  "format": "pocketcad",
+  "version": 1,
+  "name": "fixture",
+  "features": [
+    {
+      "id": "s",
+      "type": "sphere",
+      "r": 10,
+      "segments": 8
+    }
+  ],
+  "root": "s"
+}

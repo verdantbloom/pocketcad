@@ -1,0 +1,21 @@
+{
+  "level": 1,
+  "vertices": 12,
+  "edges": 20,
+  "faces": 10,
+  "closed": true,
+  "volume": 16,
+  "area": 40,
+  "bbox": [
+    [
+      -2,
+      -1,
+      -1
+    ],
+    [
+      2,
+      1,
+      1
+    ]
+  ]
+}

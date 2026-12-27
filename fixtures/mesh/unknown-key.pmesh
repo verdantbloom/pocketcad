@@ -1,0 +1,104 @@
+{
+  "format": "pocketmesh",
+  "version": 1,
+  "name": "fixture",
+  "materials": [],
+  "meshes": [
+    {
+      "id": "m1",
+      "positions": [
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "faceSizes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "corners": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7,
+        0,
+        1,
+        5,
+        4,
+        1,
+        2,
+        6,
+        5,
+        2,
+        3,
+        7,
+        6,
+        3,
+        0,
+        4,
+        7
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "o1",
+      "name": "Object",
+      "parent": null,
+      "mesh": "m1",
+      "translate": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "materialSlots": [],
+      "modifiers": []
+    }
+  ],
+  "extras": {},
+  "future": {
+    "keep": [
+      1,
+      2
+    ]
+  }
+}

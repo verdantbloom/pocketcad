@@ -1,0 +1,20 @@
+{
+  "level": 1,
+  "vertices": 4,
+  "edges": 4,
+  "faces": 1,
+  "closed": false,
+  "area": 6,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      3,
+      0
+    ]
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "format": "pocketcad",
+  "version": 1,
+  "name": "fixture",
+  "features": [
+    {
+      "id": "a",
+      "type": "box",
+      "x": 10,
+      "y": 10,
+      "z": 10
+    },
+    {
+      "id": "m",
+      "type": "transform",
+      "input": "a",
+      "translate": [
+        4,
+        3,
+        2
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "u",
+      "type": "union",
+      "inputs": [
+        "a",
+        "m"
+      ]
+    }
+  ],
+  "root": "u"
+}

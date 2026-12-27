@@ -1,0 +1,15 @@
+{
+  "format": "pocketcad",
+  "version": 1,
+  "name": "fixture",
+  "features": [
+    {
+      "id": "c",
+      "type": "cylinder",
+      "r": 5,
+      "h": 12,
+      "segments": 3
+    }
+  ],
+  "root": "c"
+}

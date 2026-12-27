@@ -1,0 +1,16 @@
+{
+  "volume": 3218.95141649746,
+  "bbox": [
+    [
+      -10.0,
+      -10.0,
+      -10
+    ],
+    [
+      10.0,
+      10.0,
+      10
+    ]
+  ],
+  "derivation": "sum of frusta, SPEC.md section 2"
+}

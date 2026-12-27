@@ -1,0 +1,45 @@
+{
+  "format": "pocketcad",
+  "version": 1,
+  "name": "fixture",
+  "features": [
+    {
+      "id": "p",
+      "type": "box",
+      "x": 40,
+      "y": 30,
+      "z": 10
+    },
+    {
+      "id": "c",
+      "type": "cylinder",
+      "r": 5,
+      "h": 20,
+      "segments": 32
+    },
+    {
+      "id": "m",
+      "type": "transform",
+      "input": "c",
+      "translate": [
+        0,
+        0,
+        -5
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s",
+      "type": "subtract",
+      "inputs": [
+        "p",
+        "m"
+      ]
+    }
+  ],
+  "root": "s"
+}

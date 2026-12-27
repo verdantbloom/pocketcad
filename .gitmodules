@@ -1,0 +1,24 @@
+[submodule "cad-node"]
+	path = cad-node
+	url = https://github.com/verdantbloom/pocketcad-node.git
+[submodule "cad-rust"]
+	path = cad-rust
+	url = https://github.com/verdantbloom/pocketcad-rust.git
+[submodule "cad-swift"]
+	path = cad-swift
+	url = https://github.com/verdantbloom/pocketcad-swift.git
+[submodule "cad-kotlin"]
+	path = cad-kotlin
+	url = https://github.com/verdantbloom/pocketcad-kotlin.git
+[submodule "mesh-node"]
+	path = mesh-node
+	url = https://github.com/verdantbloom/pocketmesh-node.git
+[submodule "mesh-rust"]
+	path = mesh-rust
+	url = https://github.com/verdantbloom/pocketmesh-rust.git
+[submodule "mesh-swift"]
+	path = mesh-swift
+	url = https://github.com/verdantbloom/pocketmesh-swift.git
+[submodule "mesh-kotlin"]
+	path = mesh-kotlin
+	url = https://github.com/verdantbloom/pocketmesh-kotlin.git
