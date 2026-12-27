@@ -63,11 +63,17 @@ repeated closing point), zero area, or self-intersection.
 Every v1 document stays valid and evaluates identically. Writers emit the LOWEST version that can
 represent the document. No app implements v2 before its own M0 passes the v1 fixtures.
 
+**Settled now** (first sketching round, capability `sketch`): `requires`, `ext`, `label`, the features `sketch`
+and `pad`, and everything from "Order of evaluation and errors" to "Solving" below. **Later**, drafts that may
+still change: `params` and `expr`, `revolve`, `solids2`, `pattern`, `datum`, `refs` (a sketch on a face),
+`mesh`, `exact`, `dressup`; and projected edges and splines, which have no draft yet.
+
 New top-level keys: `params`, `requires`, `ext`.
 
 - `requires`: capability names needed to evaluate the file. A reader missing one refuses the file and
-  names it. Names: `expr`, `sketch`, `revolve`, `solids2`, `pattern`, `datum`, `refs`, `mesh`, `exact`,
-  `dressup`. New names are added only by editing this file.
+  names it (`E_UNSUPPORTED`). Names: `expr`, `sketch`, `revolve`, `solids2`, `pattern`, `datum`, `refs`,
+  `mesh`, `exact`, `dressup`. New names are added only by editing this file. The key may be missing, which
+  means an empty list. A `sketch` or `pad` in a file that does not list `sketch` is `E_INVALID`.
 - `ext`: private data keyed by track name. Never changes geometry; always preserved.
 - Any feature may carry `label` (display text).
 
@@ -86,6 +92,9 @@ Constant `pi`. Functions sin cos tan asin acos atan atan2 (degrees), sqrt abs mi
 No units. A non-finite result or unknown name is `E_EXPR`. Integer fields must evaluate to within 1e-9
 of an integer.
 
+Without `expr` in `requires`, a string in a numeric field is `E_INVALID`. An entity's `x`, `y`, `r` and
+`segments` are always plain numbers, never expressions.
+
 ### Features
 
 | type | capability | fields |
@@ -93,7 +102,7 @@ of an integer.
 | cone | solids2 | r1, r2, h, segments (one radius may be 0) |
 | torus | solids2 | R, r, segments, tube_segments |
 | plane | datum | origin, normal, x_dir |
-| sketch | sketch | plane, entities, constraints |
+| sketch | sketch | plane, offset (default 0), entities, constraints (default []) |
 | pad | sketch | sketch, h, h2 (default 0): from -h2 to +h along the sketch normal |
 | revolve | revolve | sketch, axis (sketch line id), angle, segments |
 | pattern_linear | pattern | input, direction, spacing, count |
@@ -102,11 +111,38 @@ of an integer.
 | mesh | mesh | vertices, triangles: an embedded closed mesh |
 
 Cutting is always `subtract`. "Pocket" is a pad plus a subtract, presented as one step by the UI.
+Only `sketch` and `pad` are settled; the other rows are drafts for later.
 All curves carry explicit `segments`; there is no tolerance-driven tessellation in the file.
 `exact` (true curved solids), `fillet`, `chamfer` and STEP import are reserved for tracks with a B-rep
 kernel. Their exact fields are fixed here when the first track has one working.
 
+### Order of evaluation and errors
+
+1. `format` and `version`, else `E_INVALID`.
+2. `requires`, else `E_UNSUPPORTED`, before anything else is judged: a newer file may hold things this reader
+   would misread as mistakes.
+3. The whole document is validated, features outside the root's reach included. Any fault is `E_INVALID`.
+4. The features `root` depends on are evaluated in list order. A sketch produces no solid. Profiles are built
+   when a `pad` uses the sketch; a fault there is `E_PROFILE`, naming the pad, the sketch and an entity.
+5. An empty root is `E_EMPTY_RESULT`.
+
+So an unfinished, open sketch can be saved and opened. It is an error only when `root` depends on a pad of it.
+`root`, and the inputs of transforms and booleans, must be solids: a sketch there is `E_INVALID`. So is a pad
+whose `sketch` is missing, later in the list, or not a sketch. Several pads may use one sketch.
+
 ### Sketch
+
+    { "id": "s1", "type": "sketch", "plane": "XZ", "offset": 5, "entities": [ ... ], "constraints": [ ... ] }
+
+| `plane` | sketch x | sketch y | normal | sketch point (x, y) at height w is |
+|---|---|---|---|---|
+| "XY" | +X | +Y | +Z | (x, y, w) |
+| "XZ" | +X | +Z | **-Y** | (x, -w, y) |
+| "YZ" | +Y | +Z | +X | (w, x, y) |
+
+`offset` moves the plane along its **normal** and may be negative: XZ with offset 5 lies at Y = -5. All three
+frames are right-handed. These names always mean the base planes, even if a feature has the id "XY". Any
+other `plane` is `E_INVALID` until `datum` and `refs` are settled.
 
 Points carry the geometry; other entities refer to point ids.
 
@@ -116,16 +152,169 @@ Points carry the geometry; other entities refer to point ids.
     { "id": "a1", "type": "arc", "center": "p4", "start": "p5", "end": "p6", "segments": 8 }
 
 - **Stored coordinates are the solved coordinates and are authoritative.** Opening a file never needs a
-  solver. A solver runs only after an edit, and writes the new coordinates back.
-- `plane` is "XY", "XZ", "YZ", a plane feature id, or a face reference. XY: x=+X, y=+Y, normal +Z.
-  XZ: x=+X, y=+Z, normal -Y. YZ: x=+Y, y=+Z, normal +X.
-- Arcs run counter-clockwise. `construction: true` excludes an entity from profiles.
-- Profiles are closed loops; even nesting depth is solid, odd is a hole.
-- Constraints are { id, type, refs, value?, driving? }. Types: coincident, point_on, horizontal, vertical,
-  parallel, perpendicular, tangent, equal, symmetric, midpoint, fix, distance, distance_x, distance_y,
-  radius, diameter, angle.
+  solver and never moves anything. A solver runs only after an edit, and writes the new coordinates back.
+- Entity and constraint ids follow the rule for feature ids and are unique within the sketch, both lists
+  together. Entities may stand in any order; a line may come before its points.
+- Any number of curves may share a point. Sharing one is the normal way to connect curves.
+- `construction: true` (default false) keeps a curve out of the profiles. It still takes full part in the
+  constraints. Points never form a profile by themselves.
+- There is no built-in origin or axis. A sketch that needs one holds a point at (0, 0) with a `fix`
+  constraint, and construction lines.
+- `segments` is required: 3..1024 for a circle, **1**..1024 for an arc, where it counts the steps of the arc
+  itself, not of a full circle.
+- An unknown entity type is `E_INVALID`, because geometry would be missing. A new type gets a new capability.
 
-### Face references (`refs`)
+**Arcs** always run counter-clockwise from `start` to `end`, seen with sketch x to the right and y up. To draw
+one the other way, swap the ends. The end radius is redundant: |end - center| must equal |start - center|
+within 1e-6 mm. A larger difference is `E_INVALID`; a smaller one is ignored, and the radius is
+|start - center|.
+
+One length, **1e-6 mm**, separates "the same place" from "apart" throughout a sketch. It is absolute. Every
+line, every circle or arc radius, and the straight distance between an arc's ends must be longer, construction
+included, else `E_INVALID`. So a full circle is always a `circle`, never an arc.
+
+### Exact points on curves
+
+Angles are measured in the sketch frame, counter-clockwise from sketch +x, in degrees.
+
+- **circle**, n segments: vertex k = center + r * (cos(360*k/n), sin(360*k/n)), for k = 0..n-1.
+- **arc**, n segments: a0 is the angle of start - center, and s the angle of end - center minus a0, brought
+  into 0 < s < 360. The n+1 vertices are `start` itself, then center + r * (cos(a0 + s*k/n), sin(a0 + s*k/n))
+  for k = 1..n-1, then `end` itself. An arc of one segment is its chord.
+
+The area between a centre and n chords that span s degrees is (n/2) * r^2 * sin(s/n), and the chords are
+2 * n * r * sin(s/(2n)) long together.
+
+### Profiles
+
+Everything here works on the **straight segments** made by the rule above, never on the true curves. A hole
+whose polygon stays inside is fine even if its true circle would not, and outlines whose chords cross are an
+error even if their true curves do not.
+
+1. Take all lines, arcs and circles that are not construction.
+2. **Join** the ends of lines and arcs. Ends are one node if they have the same point id, or if their points
+   are at most 1e-6 mm apart, directly or through a chain of such ends. The node lies at the one of its points
+   that is listed first in `entities`. Constraints are not consulted: `coincident` joins nothing by itself, its
+   coordinates do.
+3. Every node must have exactly two ends. One is an open profile, three or more a branch. A curve with both
+   ends in one node is an error too. So the loops are unique, and each circle is one more loop. An arc is
+   walked backwards where its loop needs that; its vertices stay the same.
+4. There must be at least one loop, and each needs at least 3 vertices.
+5. No contact: any two segments, of one loop or of two, must be more than 1e-6 mm apart, unless they are
+   neighbours in the loop. Neighbours may be in line but must not fold back: the far end of each is more than
+   1e-6 mm from the other. Every segment is longer than 1e-6 mm. This excludes crossing, touching, repeated
+   and zero-area outlines.
+6. A loop's depth is the number of other loops around it. Even depth is solid, odd is a hole, to any depth.
+   The direction a loop is drawn in means nothing. Several separate outer loops are legal and make one solid
+   in several pieces.
+
+Any fault in steps 2 to 5 is `E_PROFILE`. The pad fails as a whole; no loop is silently dropped.
+
+### Pad
+
+`h` is required, `h2` defaults to 0. Both are >= 0 and their sum is > 0, else `E_INVALID`; either may be 0.
+The solid fills the heights w = offset - h2 to offset + h over the solid part of the profile, placed by the
+plane table above.
+
+A pocket is a pad and a `subtract` with that pad as a tool; nothing in the file marks it. To cut down from a
+face, put the sketch at the face, set `h2` to the depth and `h` to a little more than 0, such as 1 mm, so that
+the tool leaves the solid instead of ending exactly on its face.
+
+### Constraints
+
+    { "id": "k1", "type": "distance", "refs": ["p1", "p2"], "value": 30, "driving": true }
+
+`value` is in mm, for `angle` in degrees. It is required where the table lists one and ignored elsewhere.
+`driving` defaults to true. With `driving: false` a constraint of any type contributes no equation. It is a
+reference dimension: its `value` may be missing and is never read, and an app shows the measured size.
+
+Symbols: p, q, m are points. L is a line from its `a` to its `b`, standing for the whole infinite line, with
+d = b - a. K is a circle or an arc, always meaning the full circle, with centre C and radius R; an arc's R is
+|start - C|. u x v = u.x*v.y - u.y*v.x, and u . v is the dot product. The signed distance of p from L is
+s(p, L) = d x (p - a) / |d|, positive on the left. A solver brings each residual to 0.
+
+| type | refs, in this order | value | residual |
+|---|---|---|---|
+| coincident | p, q | | q.x - p.x; q.y - p.y |
+| point_on | p, L | | s(p, L) |
+| | p, K | | \|p - C\| - R |
+| horizontal | L | | d.y |
+| | p, q | | q.y - p.y |
+| vertical | L | | d.x |
+| | p, q | | q.x - p.x |
+| parallel | L1, L2 | | (d1 x d2) / (\|d1\| \|d2\|), so opposite directions are parallel too |
+| perpendicular | L1, L2 | | (d1 . d2) / (\|d1\| \|d2\|) |
+| equal | L1, L2 | | \|d2\| - \|d1\| |
+| | K1, K2 | | R2 - R1 |
+| tangent | L, K | | \|s(C, L)\| - R |
+| | K1, K2 | | outside: \|C2 - C1\| - (R1 + R2); inside: \|C2 - C1\| - \|R1 - R2\| |
+| | L, K, p | | d . (p - C) / (\|d\| \|p - C\|) |
+| | K1, K2, p | | (p - C1) x (p - C2) / (\|p - C1\| \|p - C2\|) |
+| symmetric | p, q, L | | s((p + q)/2, L); d . (q - p) / \|d\| |
+| | p, q, m | | m.x - (p.x + q.x)/2; m.y - (p.y + q.y)/2 |
+| midpoint | p, L | | p.x - (a.x + b.x)/2; p.y - (a.y + b.y)/2 |
+| fix | p | | p.x - x0; p.y - y0, where (x0, y0) is p when the solve starts |
+| distance | p, q | > 0 | \|q - p\| - value |
+| | p, L | > 0 | \|s(p, L)\| - value |
+| distance_x | p, q | any | q.x - p.x - value |
+| distance_y | p, q | any | q.y - p.y - value |
+| radius | K | > 0 | R - value |
+| diameter | K | > 0 | 2R - value |
+| angle | L1, L2 | any | angle from d1 counter-clockwise to d2, minus value, in **radians**, brought into -pi..pi |
+
+- **Every arc adds one equation**, with no constraint in the file: |end - C| - |start - C| = 0.
+- **Sides are kept.** The sign of s in `tangent` (L, K) and `distance` (p, L), the choice of outside or
+  inside, and the sign of R1 - R2 are read from the coordinates at which the solve starts and hold until it
+  ends: the residual uses that sign times s, not |s|. A sign of 0 counts as +. Outside or inside is whichever
+  residual is nearer to 0, outside on a tie. To change side, an app moves the points first.
+- **Tangent at a joint needs the third ref.** Where two curves meet in a point, the two-ref residual is at an
+  extreme: its derivatives vanish or only repeat the arc equation, and a solver stalls and miscounts. p must
+  be an end point, by id, of one of the two curves. The constraint sets only the direction there: that p lies
+  on both curves must come from shared ids, `coincident` or `point_on`. Two refs for curves that share an end
+  point id are `E_INVALID`. Ends that meet through another constraint need the third ref too, but a reader
+  need not detect that.
+- `angle` uses the stored directions of the lines. A line that points into the corner instead of out of it
+  changes the value by 180. Write values in -180 < value <= 180; readers accept any, modulo 360.
+- `distance` 0 is not allowed; use `coincident` or `point_on`.
+- **An unknown `type`** is kept as it is and ignored, whatever its other fields hold; only its `id`, and that
+  `type` is a string, are checked. The file opens and evaluates normally. That sketch must not be solved, so
+  its geometry and constraints are read-only in this app until the user deletes the constraint, and the app
+  says so. Everything else in the document stays editable.
+- For a known type, a wrong number or kind of refs, a ref that is no entity of this sketch, a repeated ref, or
+  a missing or bad `value` is `E_INVALID`. `driving: false` lifts only the rule about `value`.
+- **Stored coordinates that do not satisfy the constraints** are not an error. The reader uses them, may warn,
+  and moves nothing until the user edits that sketch.
+
+### Solving
+
+The unknowns are x and y of every point and r of every circle, construction and unused ones included.
+Residuals are compared as they are: mm for lengths, plain numbers for directions, radians for `angle`.
+
+- **Solved** means that every residual, the arc equations included, is at most **1e-8** in size, and that the
+  sketch is still valid (no line or radius has shrunk to 1e-6 mm). Solvers should aim lower, near 1e-12. The
+  limit is far below 1e-6 so that ends held by `coincident` always join.
+- If the start is already solved, nothing moves, not even in the last digit.
+- `fix` holds a point where the edit left it. To move a fixed point, change its coordinates, then solve.
+- An under-constrained sketch has many solutions. Any is valid; start from the present coordinates and stay
+  close to them.
+- If solving fails, the app keeps the last solved coordinates and never writes those of the failed attempt.
+  It then refuses the edit, or keeps the constraint with `driving: false`.
+- An app that changes a constraint's value by any route solves that sketch before saving.
+
+**Degrees of freedom, redundant, conflicting.** J holds the derivatives of all residuals by all unknowns, one
+row per residual, with the arc rows and both `fix` rows. Divide each row by its length; a row shorter than
+1e-12 is zero. The rank counts the singular values, or the pivots, above 1e-6.
+
+- **dof** = number of unknowns - rank(J), at the solved coordinates.
+- **Redundant**: in a solved sketch, every constraint whose rows can all be removed without lowering rank(J).
+  Two equal dimensions are both listed: *either* can go, not both at once. A constraint with only one of its
+  two rows superfluous is not listed.
+- **Conflicting**: when there is no solution, minimise the sum of the squared residuals from the same start,
+  with sides kept and `fix` as ordinary rows. Once that has settled, every constraint with a residual above
+  1e-4 is conflicting. This names all that take part, not only the last one added.
+- Arc equations belong to no constraint and are never listed.
+
+### Face references (`refs`, later)
 
     { "feature": "pad1", "face": "top", "hint": { "point": [x,y,z], "normal": [x,y,z] } }
 
@@ -154,5 +343,30 @@ A result passes when, on the core's indexed mesh before export:
 
 Expected values describe the faceted solid, come from closed-form maths, and are never copied from an app.
 Fixtures avoid solids that touch only along an edge, at a point or on coplanar faces.
+
+### Version 2
+
+Two more folders, separate so that apps with version 1 only still pass.
+
+**`fixtures/cad-v2/`**, for cores with the `sketch` capability: laid out and judged like `fixtures/cad/`, plus
+`area`, the surface area of the whole solid, within 1e-3 relative. `error` is the code only; the wording is up
+to the app.
+
+**`fixtures/cad-v2-solve/`**, for apps with a sketch solver. One file per case: `sketch` (a sketch feature that
+is solved as stored), `edit`, and `expected`.
+
+- `edit` is null (solve what is there); or `id` and `set`, new field values for that entity or constraint; or
+  `add`, a constraint to append. Apply it, then solve from the resulting coordinates.
+- `expected.status` is `solved` or `conflicting`.
+- `solved`: every residual is at most `residual_limit`, `dof` matches, and `redundant` matches as a set
+  (`conflicting` is empty). `coordinates` lists every number that has only one possible answer near the start;
+  each must be met within 1e-6. A number that is not listed is free, and only the residuals judge it. With
+  `unchanged` true nothing needed solving: all numbers are listed and must be exactly the stored ones.
+- `conflicting`: the solver reports failure, leaves the coordinates alone, and `conflicting` matches as a set.
+
+`tools/check_sketches.py` is a small reader and solver written from this file, which checks every version 2
+fixture. It is a reference to read, not an app: it is slow, and evaluates only what the fixtures need.
+
+### STL
 
 Binary STL export: little-endian float32, millimetres, header starts with `pocketcad`, computed normals.
