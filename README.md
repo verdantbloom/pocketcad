@@ -8,7 +8,8 @@ Try them in the browser:
 - Mesh modeling: https://mesh.verdantbloom.bar (TypeScript), https://mesh-rust.verdantbloom.bar (Rust)
 
 Status: first versions of all eight apps are built and pass the shared fixtures for their family.
-All four CAD apps edit, save and export STL; none has sketching or fillets yet. mesh-node, mesh-rust, mesh-kotlin and mesh-swift edit, save and export GLB. The two Swift apps
+All four CAD apps edit, save and export STL, and have constrained sketches with pad and pocket; none has
+fillets yet. mesh-node, mesh-rust, mesh-kotlin and mesh-swift edit, save and export GLB. The two Swift apps
 have only run in the Simulator, not on a real iPhone or iPad.
 
 | | Browser, TypeScript | Browser, Rust + WASM | iPhone/iPad, Swift | Android, Kotlin |
@@ -26,8 +27,7 @@ Each app is its own repo, included here as a submodule:
 - [MESH-FORMAT.md](MESH-FORMAT.md): the mesh document format (`.pmesh`)
 - [RECONCILIATION.md](RECONCILIATION.md): how the eight proposals were settled, and what each track must change
 - `fixtures/`: documents with expected results that every core must pass
-- `fixtures/cad-v2`, `fixtures/cad-v2-solve`: the same for sketches and pads (format version 2), which no app
-  reads yet
+- `fixtures/cad-v2`, `fixtures/cad-v2-solve`: the same for sketches and pads (format version 2)
 - `tools/make_fixtures.py`: writes the fixtures; `--check` verifies them, the version 2 ones also with a separate
   small reader and solver, `tools/check_sketches.py`
 
