@@ -1,0 +1,96 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "c",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "q",
+        "type": "point",
+        "x": 0,
+        "y": 5
+      },
+      {
+        "id": "o",
+        "type": "circle",
+        "center": "c",
+        "r": 5,
+        "segments": 16
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "c"
+        ]
+      },
+      {
+        "id": "up",
+        "type": "vertical",
+        "refs": [
+          "c",
+          "q"
+        ]
+      },
+      {
+        "id": "on",
+        "type": "point_on",
+        "refs": [
+          "q",
+          "o"
+        ]
+      },
+      {
+        "id": "size",
+        "type": "diameter",
+        "refs": [
+          "o"
+        ],
+        "value": 10
+      }
+    ]
+  },
+  "edit": {
+    "add": {
+      "id": "extra",
+      "type": "radius",
+      "refs": [
+        "o"
+      ],
+      "value": 5
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [
+      "extra",
+      "size"
+    ],
+    "conflicting": [],
+    "unchanged": true,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "c": {
+        "x": 0,
+        "y": 0
+      },
+      "q": {
+        "x": 0,
+        "y": 5
+      },
+      "o": {
+        "r": 5
+      }
+    },
+    "derivation": "both say the same"
+  }
+}

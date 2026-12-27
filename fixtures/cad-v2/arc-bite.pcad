@@ -1,0 +1,105 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 40,
+          "y": 20
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 0,
+          "y": 20
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "x": 10,
+          "y": 20
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "x": 30,
+          "y": 20
+        },
+        {
+          "id": "c",
+          "type": "point",
+          "x": 20,
+          "y": 20
+        },
+        {
+          "id": "a",
+          "type": "arc",
+          "center": "c",
+          "start": "p5",
+          "end": "p6",
+          "segments": 6
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "p6"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p5",
+          "b": "p4"
+        },
+        {
+          "id": "l5",
+          "type": "line",
+          "a": "p4",
+          "b": "p1"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 10
+    }
+  ],
+  "root": "pad"
+}

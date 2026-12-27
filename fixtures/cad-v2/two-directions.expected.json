@@ -1,0 +1,17 @@
+{
+  "volume": 5600,
+  "area": 2200,
+  "bbox": [
+    [
+      0,
+      -8,
+      0
+    ],
+    [
+      30,
+      6,
+      20
+    ]
+  ],
+  "derivation": "from 9 behind to 5 in front of the plane y=-3"
+}

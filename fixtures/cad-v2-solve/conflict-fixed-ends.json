@@ -1,0 +1,61 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "a",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": 5,
+        "y": 0
+      }
+    ],
+    "constraints": [
+      {
+        "id": "f1",
+        "type": "fix",
+        "refs": [
+          "a"
+        ]
+      },
+      {
+        "id": "f2",
+        "type": "fix",
+        "refs": [
+          "b"
+        ]
+      },
+      {
+        "id": "k",
+        "type": "distance",
+        "refs": [
+          "a",
+          "b"
+        ],
+        "value": 5
+      }
+    ]
+  },
+  "edit": {
+    "id": "k",
+    "set": {
+      "value": 8
+    }
+  },
+  "expected": {
+    "status": "conflicting",
+    "conflicting": [
+      "f1",
+      "f2",
+      "k"
+    ],
+    "derivation": "a distance between two fixed points"
+  }
+}

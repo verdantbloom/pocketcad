@@ -1,0 +1,488 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 40,
+          "y": 30
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 0,
+          "y": 30
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p4",
+          "b": "p1"
+        },
+        {
+          "id": "cc",
+          "type": "point",
+          "x": 20,
+          "y": 15
+        },
+        {
+          "id": "c",
+          "type": "circle",
+          "center": "cc",
+          "r": 5,
+          "segments": 16
+        },
+        {
+          "id": "diagonal",
+          "type": "line",
+          "a": "p1",
+          "b": "p3",
+          "construction": true
+        },
+        {
+          "id": "m1",
+          "type": "point",
+          "x": 20,
+          "y": 0
+        },
+        {
+          "id": "m2",
+          "type": "point",
+          "x": 20,
+          "y": 30
+        },
+        {
+          "id": "axis",
+          "type": "line",
+          "a": "m1",
+          "b": "m2",
+          "construction": true
+        },
+        {
+          "id": "twin",
+          "type": "point",
+          "x": 20,
+          "y": 15
+        },
+        {
+          "id": "ring",
+          "type": "circle",
+          "center": "twin",
+          "r": 5,
+          "segments": 16,
+          "construction": true
+        },
+        {
+          "id": "t1",
+          "type": "point",
+          "x": 0,
+          "y": 20
+        },
+        {
+          "id": "t2",
+          "type": "point",
+          "x": 40,
+          "y": 20
+        },
+        {
+          "id": "above",
+          "type": "line",
+          "a": "t1",
+          "b": "t2",
+          "construction": true
+        },
+        {
+          "id": "oc",
+          "type": "point",
+          "x": 28,
+          "y": 15
+        },
+        {
+          "id": "outer",
+          "type": "circle",
+          "center": "oc",
+          "r": 3,
+          "segments": 8,
+          "construction": true
+        },
+        {
+          "id": "ic",
+          "type": "point",
+          "x": 23,
+          "y": 15
+        },
+        {
+          "id": "inner",
+          "type": "circle",
+          "center": "ic",
+          "r": 2,
+          "segments": 8,
+          "construction": true
+        },
+        {
+          "id": "b1",
+          "type": "point",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "id": "bc",
+          "type": "point",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "id": "b2",
+          "type": "point",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "bend",
+          "type": "arc",
+          "center": "bc",
+          "start": "b1",
+          "end": "b2",
+          "segments": 4,
+          "construction": true
+        },
+        {
+          "id": "sc",
+          "type": "point",
+          "x": 18,
+          "y": 4
+        },
+        {
+          "id": "s1",
+          "type": "point",
+          "x": 18,
+          "y": 8
+        },
+        {
+          "id": "swing",
+          "type": "arc",
+          "center": "sc",
+          "start": "s1",
+          "end": "b2",
+          "segments": 4,
+          "construction": true
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k01",
+          "type": "coincident",
+          "refs": [
+            "cc",
+            "twin"
+          ]
+        },
+        {
+          "id": "k02",
+          "type": "point_on",
+          "refs": [
+            "cc",
+            "diagonal"
+          ]
+        },
+        {
+          "id": "k03",
+          "type": "point_on",
+          "refs": [
+            "s1",
+            "swing"
+          ]
+        },
+        {
+          "id": "k04",
+          "type": "point_on",
+          "refs": [
+            "b1",
+            "l1"
+          ]
+        },
+        {
+          "id": "k05",
+          "type": "horizontal",
+          "refs": [
+            "l1"
+          ]
+        },
+        {
+          "id": "k06",
+          "type": "horizontal",
+          "refs": [
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "id": "k07",
+          "type": "vertical",
+          "refs": [
+            "l2"
+          ]
+        },
+        {
+          "id": "k08",
+          "type": "vertical",
+          "refs": [
+            "p4",
+            "p1"
+          ]
+        },
+        {
+          "id": "k09",
+          "type": "parallel",
+          "refs": [
+            "l1",
+            "l3"
+          ]
+        },
+        {
+          "id": "k10",
+          "type": "perpendicular",
+          "refs": [
+            "l1",
+            "l2"
+          ]
+        },
+        {
+          "id": "k11",
+          "type": "equal",
+          "refs": [
+            "l1",
+            "l3"
+          ]
+        },
+        {
+          "id": "k12",
+          "type": "equal",
+          "refs": [
+            "c",
+            "ring"
+          ]
+        },
+        {
+          "id": "k13",
+          "type": "equal",
+          "refs": [
+            "bend",
+            "swing"
+          ]
+        },
+        {
+          "id": "k14",
+          "type": "tangent",
+          "refs": [
+            "above",
+            "c"
+          ]
+        },
+        {
+          "id": "k15",
+          "type": "tangent",
+          "refs": [
+            "c",
+            "outer"
+          ]
+        },
+        {
+          "id": "k16",
+          "type": "tangent",
+          "refs": [
+            "c",
+            "inner"
+          ]
+        },
+        {
+          "id": "k17",
+          "type": "tangent",
+          "refs": [
+            "l1",
+            "bend",
+            "b1"
+          ]
+        },
+        {
+          "id": "k18",
+          "type": "tangent",
+          "refs": [
+            "bend",
+            "swing",
+            "b2"
+          ]
+        },
+        {
+          "id": "k19",
+          "type": "symmetric",
+          "refs": [
+            "p1",
+            "p2",
+            "axis"
+          ]
+        },
+        {
+          "id": "k20",
+          "type": "symmetric",
+          "refs": [
+            "p1",
+            "p3",
+            "cc"
+          ]
+        },
+        {
+          "id": "k21",
+          "type": "midpoint",
+          "refs": [
+            "cc",
+            "axis"
+          ]
+        },
+        {
+          "id": "k22",
+          "type": "fix",
+          "refs": [
+            "p1"
+          ]
+        },
+        {
+          "id": "k23",
+          "type": "distance",
+          "refs": [
+            "p1",
+            "p2"
+          ],
+          "value": 40
+        },
+        {
+          "id": "k24",
+          "type": "distance",
+          "refs": [
+            "p3",
+            "l1"
+          ],
+          "value": 30
+        },
+        {
+          "id": "k25",
+          "type": "distance_x",
+          "refs": [
+            "cc",
+            "p1"
+          ],
+          "value": -20
+        },
+        {
+          "id": "k26",
+          "type": "distance_y",
+          "refs": [
+            "p1",
+            "cc"
+          ],
+          "value": 15
+        },
+        {
+          "id": "k27",
+          "type": "radius",
+          "refs": [
+            "c"
+          ],
+          "value": 5
+        },
+        {
+          "id": "k28",
+          "type": "diameter",
+          "refs": [
+            "bend"
+          ],
+          "value": 8
+        },
+        {
+          "id": "k29",
+          "type": "angle",
+          "refs": [
+            "l1",
+            "l2"
+          ],
+          "value": 90
+        },
+        {
+          "id": "k30",
+          "type": "angle",
+          "refs": [
+            "l2",
+            "l1"
+          ],
+          "value": -90
+        },
+        {
+          "id": "k31",
+          "type": "distance",
+          "refs": [
+            "p1",
+            "p3"
+          ],
+          "value": 1,
+          "driving": false
+        },
+        {
+          "id": "k32",
+          "type": "distance",
+          "refs": [
+            "p1",
+            "p3"
+          ],
+          "driving": false
+        }
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 10
+    }
+  ],
+  "root": "pad"
+}

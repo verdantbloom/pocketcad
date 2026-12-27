@@ -1,0 +1,24 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "box",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 10
+    }
+  ],
+  "root": "pad"
+}

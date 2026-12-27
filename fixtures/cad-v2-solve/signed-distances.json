@@ -1,0 +1,73 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "a",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": -10,
+        "y": 5
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "a"
+        ]
+      },
+      {
+        "id": "dx",
+        "type": "distance_x",
+        "refs": [
+          "a",
+          "b"
+        ],
+        "value": -10
+      },
+      {
+        "id": "dy",
+        "type": "distance_y",
+        "refs": [
+          "b",
+          "a"
+        ],
+        "value": -5
+      }
+    ]
+  },
+  "edit": {
+    "id": "dx",
+    "set": {
+      "value": -25
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "a": {
+        "x": 0,
+        "y": 0
+      },
+      "b": {
+        "x": -25,
+        "y": 5
+      }
+    },
+    "derivation": "dx = b.x - a.x and dy = a.y - b.y, in the order of the refs"
+  }
+}

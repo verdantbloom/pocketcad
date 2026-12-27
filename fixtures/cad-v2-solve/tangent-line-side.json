@@ -1,0 +1,122 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "c",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "a",
+        "type": "point",
+        "x": -20,
+        "y": -5
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": 15,
+        "y": -5
+      },
+      {
+        "id": "o",
+        "type": "circle",
+        "center": "c",
+        "r": 5,
+        "segments": 16
+      },
+      {
+        "id": "l",
+        "type": "line",
+        "a": "a",
+        "b": "b"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "c"
+        ]
+      },
+      {
+        "id": "size",
+        "type": "radius",
+        "refs": [
+          "o"
+        ],
+        "value": 5
+      },
+      {
+        "id": "level",
+        "type": "horizontal",
+        "refs": [
+          "l"
+        ]
+      },
+      {
+        "id": "t",
+        "type": "tangent",
+        "refs": [
+          "l",
+          "o"
+        ]
+      },
+      {
+        "id": "k1",
+        "type": "distance_x",
+        "refs": [
+          "c",
+          "a"
+        ],
+        "value": -20
+      },
+      {
+        "id": "k2",
+        "type": "distance_x",
+        "refs": [
+          "c",
+          "b"
+        ],
+        "value": 15
+      }
+    ]
+  },
+  "edit": {
+    "id": "size",
+    "set": {
+      "value": 7
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "c": {
+        "x": 0,
+        "y": 0
+      },
+      "a": {
+        "x": -20,
+        "y": -7
+      },
+      "b": {
+        "x": 15,
+        "y": -7
+      },
+      "o": {
+        "r": 7
+      }
+    },
+    "derivation": "the line stays under the circle"
+  }
+}

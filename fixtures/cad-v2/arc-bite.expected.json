@@ -1,0 +1,17 @@
+{
+  "volume": 6500.0,
+  "area": 2610.582854123025,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      40,
+      20,
+      10
+    ]
+  ],
+  "derivation": "800 minus a half disc of 6 steps; the outline runs against the arc"
+}

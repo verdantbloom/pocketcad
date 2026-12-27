@@ -1,0 +1,38 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "cc",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "c",
+          "type": "circle",
+          "center": "cc",
+          "r": 0,
+          "segments": 8
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 10
+    }
+  ],
+  "root": "pad"
+}

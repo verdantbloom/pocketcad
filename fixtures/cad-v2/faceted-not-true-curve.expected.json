@@ -1,0 +1,17 @@
+{
+  "volume": 11350.48094716167,
+  "area": 3970.096189432334,
+  "bbox": [
+    [
+      -20,
+      -15,
+      0
+    ],
+    [
+      20,
+      15,
+      10
+    ]
+  ],
+  "derivation": "the true circle would cross the edge at y=15; its 6 chords stay inside"
+}

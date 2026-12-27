@@ -1,0 +1,17 @@
+{
+  "volume": 27259.66094974063,
+  "area": 10090.239633701745,
+  "bbox": [
+    [
+      -30,
+      -30,
+      0
+    ],
+    [
+      30,
+      30,
+      10
+    ]
+  ],
+  "derivation": "depths 0 to 3: solid, hole, solid, hole"
+}

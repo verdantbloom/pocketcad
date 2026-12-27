@@ -1,0 +1,117 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "a",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "c",
+        "type": "point",
+        "x": 0,
+        "y": 30
+      },
+      {
+        "id": "ab",
+        "type": "line",
+        "a": "a",
+        "b": "b"
+      },
+      {
+        "id": "bc",
+        "type": "line",
+        "a": "b",
+        "b": "c"
+      },
+      {
+        "id": "ca",
+        "type": "line",
+        "a": "c",
+        "b": "a"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "a"
+        ]
+      },
+      {
+        "id": "level",
+        "type": "horizontal",
+        "refs": [
+          "ab"
+        ]
+      },
+      {
+        "id": "k1",
+        "type": "distance",
+        "refs": [
+          "a",
+          "b"
+        ],
+        "value": 40
+      },
+      {
+        "id": "k2",
+        "type": "distance",
+        "refs": [
+          "a",
+          "c"
+        ],
+        "value": 30
+      },
+      {
+        "id": "k3",
+        "type": "distance",
+        "refs": [
+          "b",
+          "c"
+        ],
+        "value": 50
+      }
+    ]
+  },
+  "edit": {
+    "id": "k3",
+    "set": {
+      "value": 32.55764119219941
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "a": {
+        "x": 0,
+        "y": 0
+      },
+      "b": {
+        "x": 40,
+        "y": 0
+      },
+      "c": {
+        "x": 18,
+        "y": 24
+      }
+    },
+    "derivation": "cosine rule with cos = 0.6 at a: c = 30 * (0.6, 0.8)"
+  }
+}

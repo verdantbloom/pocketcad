@@ -1,0 +1,17 @@
+{
+  "volume": 500,
+  "area": 441.4213562373095,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      10,
+      10,
+      10
+    ]
+  ],
+  "derivation": "an arc of 1 segment is its chord"
+}

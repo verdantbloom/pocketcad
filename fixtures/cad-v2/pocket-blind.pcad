@@ -1,0 +1,161 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch"
+  ],
+  "features": [
+    {
+      "id": "s1",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 40,
+          "y": 30
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 0,
+          "y": 30
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p4",
+          "b": "p1"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "plate",
+      "type": "pad",
+      "sketch": "s1",
+      "h": 10
+    },
+    {
+      "id": "s2",
+      "type": "sketch",
+      "plane": "XY",
+      "offset": 10,
+      "entities": [
+        {
+          "id": "c1",
+          "type": "point",
+          "x": 10,
+          "y": 15
+        },
+        {
+          "id": "c2",
+          "type": "point",
+          "x": 20,
+          "y": 15
+        },
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 20,
+          "y": 11
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 20,
+          "y": 19
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 10,
+          "y": 19
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "a2",
+          "type": "arc",
+          "center": "c2",
+          "start": "p2",
+          "end": "p3",
+          "segments": 4
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "a1",
+          "type": "arc",
+          "center": "c1",
+          "start": "p4",
+          "end": "p1",
+          "segments": 4
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "tool",
+      "type": "pad",
+      "sketch": "s2",
+      "h": 1,
+      "h2": 6
+    },
+    {
+      "id": "r",
+      "type": "subtract",
+      "inputs": [
+        "plate",
+        "tool"
+      ]
+    }
+  ],
+  "root": "r"
+}

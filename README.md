@@ -26,7 +26,10 @@ Each app is its own repo, included here as a submodule:
 - [MESH-FORMAT.md](MESH-FORMAT.md): the mesh document format (`.pmesh`)
 - [RECONCILIATION.md](RECONCILIATION.md): how the eight proposals were settled, and what each track must change
 - `fixtures/`: documents with expected results that every core must pass
-- `tools/make_fixtures.py`: writes the fixtures; `--check` verifies them
+- `fixtures/cad-v2`, `fixtures/cad-v2-solve`: the same for sketches and pads (format version 2), which no app
+  reads yet
+- `tools/make_fixtures.py`: writes the fixtures; `--check` verifies them, the version 2 ones also with a separate
+  small reader and solver, `tools/check_sketches.py`
 
 The two format files win over anything in a track folder. Each track's SHARED.md is its original proposal,
 kept for the record. RESEARCH.md holds sources and marks what was not verified.

@@ -1,0 +1,73 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "a",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": 10,
+        "y": 3
+      },
+      {
+        "id": "c",
+        "type": "point",
+        "x": 25,
+        "y": -4
+      },
+      {
+        "id": "o",
+        "type": "circle",
+        "center": "c",
+        "r": 5,
+        "segments": 16
+      },
+      {
+        "id": "l1",
+        "type": "line",
+        "a": "a",
+        "b": "b"
+      },
+      {
+        "id": "l2",
+        "type": "line",
+        "a": "b",
+        "b": "c"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "k",
+        "type": "distance",
+        "refs": [
+          "a",
+          "c"
+        ],
+        "value": 25.317977802344327
+      }
+    ]
+  },
+  "edit": {
+    "id": "k",
+    "set": {
+      "value": 30
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 6,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {},
+    "derivation": "7 unknowns, 1 equation; no coordinate is determined"
+  }
+}

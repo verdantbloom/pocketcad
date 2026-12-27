@@ -1,0 +1,97 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "a",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": 20,
+        "y": 10
+      },
+      {
+        "id": "l",
+        "type": "line",
+        "a": "a",
+        "b": "b"
+      },
+      {
+        "id": "m",
+        "type": "point",
+        "x": 10,
+        "y": 5
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "a"
+        ]
+      },
+      {
+        "id": "dx",
+        "type": "distance_x",
+        "refs": [
+          "a",
+          "b"
+        ],
+        "value": 20
+      },
+      {
+        "id": "dy",
+        "type": "distance_y",
+        "refs": [
+          "a",
+          "b"
+        ],
+        "value": 10
+      },
+      {
+        "id": "mid",
+        "type": "midpoint",
+        "refs": [
+          "m",
+          "l"
+        ]
+      }
+    ]
+  },
+  "edit": {
+    "id": "dx",
+    "set": {
+      "value": 30
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "a": {
+        "x": 0,
+        "y": 0
+      },
+      "b": {
+        "x": 30,
+        "y": 10
+      },
+      "m": {
+        "x": 15,
+        "y": 5
+      }
+    },
+    "derivation": "half of (30, 10)"
+  }
+}

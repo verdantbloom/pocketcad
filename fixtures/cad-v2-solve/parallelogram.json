@@ -1,0 +1,149 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "p1",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "p2",
+        "type": "point",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "p3",
+        "type": "point",
+        "x": 50,
+        "y": 17.32050807568877
+      },
+      {
+        "id": "p4",
+        "type": "point",
+        "x": 10,
+        "y": 17.32050807568877
+      },
+      {
+        "id": "l1",
+        "type": "line",
+        "a": "p1",
+        "b": "p2"
+      },
+      {
+        "id": "l2",
+        "type": "line",
+        "a": "p2",
+        "b": "p3"
+      },
+      {
+        "id": "l3",
+        "type": "line",
+        "a": "p4",
+        "b": "p3"
+      },
+      {
+        "id": "l4",
+        "type": "line",
+        "a": "p1",
+        "b": "p4"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "p1"
+        ]
+      },
+      {
+        "id": "level",
+        "type": "horizontal",
+        "refs": [
+          "l1"
+        ]
+      },
+      {
+        "id": "k1",
+        "type": "parallel",
+        "refs": [
+          "l1",
+          "l3"
+        ]
+      },
+      {
+        "id": "k2",
+        "type": "parallel",
+        "refs": [
+          "l4",
+          "l2"
+        ]
+      },
+      {
+        "id": "k3",
+        "type": "distance",
+        "refs": [
+          "p1",
+          "p2"
+        ],
+        "value": 40
+      },
+      {
+        "id": "k4",
+        "type": "distance",
+        "refs": [
+          "p1",
+          "p4"
+        ],
+        "value": 20
+      },
+      {
+        "id": "k5",
+        "type": "angle",
+        "refs": [
+          "l1",
+          "l4"
+        ],
+        "value": 60
+      }
+    ]
+  },
+  "edit": {
+    "id": "k4",
+    "set": {
+      "value": 30
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "p1": {
+        "x": 0,
+        "y": 0
+      },
+      "p2": {
+        "x": 40,
+        "y": 0
+      },
+      "p3": {
+        "x": 55,
+        "y": 25.980762113533157
+      },
+      "p4": {
+        "x": 15,
+        "y": 25.980762113533157
+      }
+    },
+    "derivation": "30 at 60 degrees"
+  }
+}

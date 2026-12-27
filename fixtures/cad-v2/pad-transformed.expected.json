@@ -1,0 +1,17 @@
+{
+  "volume": 2000,
+  "area": 1300,
+  "bbox": [
+    [
+      -19,
+      2,
+      3
+    ],
+    [
+      1,
+      32,
+      8
+    ]
+  ],
+  "derivation": "x becomes y, y becomes -x, then the move"
+}

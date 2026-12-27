@@ -1,0 +1,17 @@
+{
+  "volume": 2500,
+  "area": 1600,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      25,
+      30,
+      10
+    ]
+  ],
+  "derivation": "10*10 + 5*30, one solid in two pieces"
+}

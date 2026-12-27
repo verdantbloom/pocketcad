@@ -1,0 +1,116 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "a",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": 10,
+        "y": 10
+      },
+      {
+        "id": "axis",
+        "type": "line",
+        "a": "a",
+        "b": "b",
+        "construction": true
+      },
+      {
+        "id": "p",
+        "type": "point",
+        "x": 10,
+        "y": 4
+      },
+      {
+        "id": "q",
+        "type": "point",
+        "x": 4,
+        "y": 10
+      }
+    ],
+    "constraints": [
+      {
+        "id": "f1",
+        "type": "fix",
+        "refs": [
+          "a"
+        ]
+      },
+      {
+        "id": "f2",
+        "type": "fix",
+        "refs": [
+          "b"
+        ]
+      },
+      {
+        "id": "mirror",
+        "type": "symmetric",
+        "refs": [
+          "p",
+          "q",
+          "axis"
+        ]
+      },
+      {
+        "id": "dx",
+        "type": "distance_x",
+        "refs": [
+          "a",
+          "p"
+        ],
+        "value": 10
+      },
+      {
+        "id": "dy",
+        "type": "distance_y",
+        "refs": [
+          "a",
+          "p"
+        ],
+        "value": 4
+      }
+    ]
+  },
+  "edit": {
+    "id": "dx",
+    "set": {
+      "value": 15
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "a": {
+        "x": 0,
+        "y": 0
+      },
+      "b": {
+        "x": 10,
+        "y": 10
+      },
+      "p": {
+        "x": 15,
+        "y": 4
+      },
+      "q": {
+        "x": 4,
+        "y": 15
+      }
+    },
+    "derivation": "x and y change places across y = x"
+  }
+}

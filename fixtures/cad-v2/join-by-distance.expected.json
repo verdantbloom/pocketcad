@@ -1,0 +1,17 @@
+{
+  "volume": 8000,
+  "area": 2800,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      40,
+      20,
+      10
+    ]
+  ],
+  "derivation": "end points 0 and 5e-7 apart are joined"
+}

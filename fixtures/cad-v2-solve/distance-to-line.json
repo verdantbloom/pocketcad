@@ -1,0 +1,101 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "a",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": 30,
+        "y": 40
+      },
+      {
+        "id": "q",
+        "type": "point",
+        "x": 4,
+        "y": -3
+      },
+      {
+        "id": "l",
+        "type": "line",
+        "a": "a",
+        "b": "b"
+      },
+      {
+        "id": "m",
+        "type": "line",
+        "a": "a",
+        "b": "q"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "f1",
+        "type": "fix",
+        "refs": [
+          "a"
+        ]
+      },
+      {
+        "id": "f2",
+        "type": "fix",
+        "refs": [
+          "b"
+        ]
+      },
+      {
+        "id": "square",
+        "type": "perpendicular",
+        "refs": [
+          "l",
+          "m"
+        ]
+      },
+      {
+        "id": "gap",
+        "type": "distance",
+        "refs": [
+          "q",
+          "l"
+        ],
+        "value": 5
+      }
+    ]
+  },
+  "edit": {
+    "id": "gap",
+    "set": {
+      "value": 10
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "a": {
+        "x": 0,
+        "y": 0
+      },
+      "b": {
+        "x": 30,
+        "y": 40
+      },
+      "q": {
+        "x": 8,
+        "y": -6
+      }
+    },
+    "derivation": "q stays on its side of the line: 10 * (0.8, -0.6)"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "volume": 2000,
+  "area": 1300,
+  "bbox": [
+    [
+      0,
+      -17,
+      0
+    ],
+    [
+      30,
+      -12,
+      20
+    ]
+  ],
+  "derivation": "the offset runs along the normal, so y is -12 to -17"
+}

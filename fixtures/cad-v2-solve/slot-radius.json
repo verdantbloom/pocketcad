@@ -1,0 +1,192 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "c1",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "c2",
+        "type": "point",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "p1",
+        "type": "point",
+        "x": 0,
+        "y": -5
+      },
+      {
+        "id": "p2",
+        "type": "point",
+        "x": 40,
+        "y": -5
+      },
+      {
+        "id": "p3",
+        "type": "point",
+        "x": 40,
+        "y": 5
+      },
+      {
+        "id": "p4",
+        "type": "point",
+        "x": 0,
+        "y": 5
+      },
+      {
+        "id": "l1",
+        "type": "line",
+        "a": "p1",
+        "b": "p2"
+      },
+      {
+        "id": "a2",
+        "type": "arc",
+        "center": "c2",
+        "start": "p2",
+        "end": "p3",
+        "segments": 8
+      },
+      {
+        "id": "l2",
+        "type": "line",
+        "a": "p3",
+        "b": "p4"
+      },
+      {
+        "id": "a1",
+        "type": "arc",
+        "center": "c1",
+        "start": "p4",
+        "end": "p1",
+        "segments": 8
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "c1"
+        ]
+      },
+      {
+        "id": "level",
+        "type": "horizontal",
+        "refs": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "id": "reach",
+        "type": "distance",
+        "refs": [
+          "c1",
+          "c2"
+        ],
+        "value": 40
+      },
+      {
+        "id": "size",
+        "type": "radius",
+        "refs": [
+          "a1"
+        ],
+        "value": 5
+      },
+      {
+        "id": "same",
+        "type": "equal",
+        "refs": [
+          "a1",
+          "a2"
+        ]
+      },
+      {
+        "id": "t1",
+        "type": "tangent",
+        "refs": [
+          "l1",
+          "a1",
+          "p1"
+        ]
+      },
+      {
+        "id": "t2",
+        "type": "tangent",
+        "refs": [
+          "l1",
+          "a2",
+          "p2"
+        ]
+      },
+      {
+        "id": "t3",
+        "type": "tangent",
+        "refs": [
+          "l2",
+          "a2",
+          "p3"
+        ]
+      },
+      {
+        "id": "t4",
+        "type": "tangent",
+        "refs": [
+          "l2",
+          "a1",
+          "p4"
+        ]
+      }
+    ]
+  },
+  "edit": {
+    "id": "size",
+    "set": {
+      "value": 8
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "c1": {
+        "x": 0,
+        "y": 0
+      },
+      "c2": {
+        "x": 40,
+        "y": 0
+      },
+      "p1": {
+        "x": 0,
+        "y": -8
+      },
+      "p2": {
+        "x": 40,
+        "y": -8
+      },
+      "p3": {
+        "x": 40,
+        "y": 8
+      },
+      "p4": {
+        "x": 0,
+        "y": 8
+      }
+    },
+    "derivation": "12 coordinates; 10 equations from constraints and 2 from the arcs"
+  }
+}

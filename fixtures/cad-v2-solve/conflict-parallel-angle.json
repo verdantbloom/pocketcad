@@ -1,0 +1,88 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "a",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "id": "c",
+        "type": "point",
+        "x": 0,
+        "y": 5
+      },
+      {
+        "id": "d",
+        "type": "point",
+        "x": 10,
+        "y": 5
+      },
+      {
+        "id": "l",
+        "type": "line",
+        "a": "a",
+        "b": "b"
+      },
+      {
+        "id": "m",
+        "type": "line",
+        "a": "c",
+        "b": "d"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "a"
+        ]
+      },
+      {
+        "id": "level",
+        "type": "horizontal",
+        "refs": [
+          "l"
+        ]
+      },
+      {
+        "id": "same",
+        "type": "parallel",
+        "refs": [
+          "l",
+          "m"
+        ]
+      }
+    ]
+  },
+  "edit": {
+    "add": {
+      "id": "extra",
+      "type": "angle",
+      "refs": [
+        "l",
+        "m"
+      ],
+      "value": 30
+    }
+  },
+  "expected": {
+    "status": "conflicting",
+    "conflicting": [
+      "extra",
+      "same"
+    ],
+    "derivation": "0 against 30 degrees"
+  }
+}

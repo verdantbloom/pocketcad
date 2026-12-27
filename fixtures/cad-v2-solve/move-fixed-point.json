@@ -1,0 +1,146 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "p1",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "p2",
+        "type": "point",
+        "x": 30,
+        "y": 0
+      },
+      {
+        "id": "p3",
+        "type": "point",
+        "x": 30,
+        "y": 20
+      },
+      {
+        "id": "p4",
+        "type": "point",
+        "x": 0,
+        "y": 20
+      },
+      {
+        "id": "l1",
+        "type": "line",
+        "a": "p1",
+        "b": "p2"
+      },
+      {
+        "id": "l2",
+        "type": "line",
+        "a": "p2",
+        "b": "p3"
+      },
+      {
+        "id": "l3",
+        "type": "line",
+        "a": "p3",
+        "b": "p4"
+      },
+      {
+        "id": "l4",
+        "type": "line",
+        "a": "p4",
+        "b": "p1"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "p1"
+        ]
+      },
+      {
+        "id": "h1",
+        "type": "horizontal",
+        "refs": [
+          "l1"
+        ]
+      },
+      {
+        "id": "v2",
+        "type": "vertical",
+        "refs": [
+          "l2"
+        ]
+      },
+      {
+        "id": "h3",
+        "type": "horizontal",
+        "refs": [
+          "l3"
+        ]
+      },
+      {
+        "id": "v4",
+        "type": "vertical",
+        "refs": [
+          "l4"
+        ]
+      },
+      {
+        "id": "width",
+        "type": "distance",
+        "refs": [
+          "p1",
+          "p2"
+        ],
+        "value": 30
+      },
+      {
+        "id": "height",
+        "type": "distance",
+        "refs": [
+          "p2",
+          "p3"
+        ],
+        "value": 20
+      }
+    ]
+  },
+  "edit": {
+    "id": "p1",
+    "set": {
+      "x": 10,
+      "y": -5
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "p1": {
+        "x": 10,
+        "y": -5
+      },
+      "p2": {
+        "x": 40,
+        "y": -5
+      },
+      "p3": {
+        "x": 40,
+        "y": 15
+      },
+      "p4": {
+        "x": 10,
+        "y": 15
+      }
+    },
+    "derivation": "the fixed point is where the edit puts it; the rest follows"
+  }
+}

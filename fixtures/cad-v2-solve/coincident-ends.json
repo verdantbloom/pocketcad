@@ -1,0 +1,127 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "a",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": 20,
+        "y": 0
+      },
+      {
+        "id": "c",
+        "type": "point",
+        "x": 20,
+        "y": 0
+      },
+      {
+        "id": "d",
+        "type": "point",
+        "x": 20,
+        "y": 10
+      },
+      {
+        "id": "l1",
+        "type": "line",
+        "a": "a",
+        "b": "b"
+      },
+      {
+        "id": "l2",
+        "type": "line",
+        "a": "c",
+        "b": "d"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "a"
+        ]
+      },
+      {
+        "id": "level",
+        "type": "horizontal",
+        "refs": [
+          "l1"
+        ]
+      },
+      {
+        "id": "k1",
+        "type": "distance",
+        "refs": [
+          "a",
+          "b"
+        ],
+        "value": 20
+      },
+      {
+        "id": "join",
+        "type": "coincident",
+        "refs": [
+          "b",
+          "c"
+        ]
+      },
+      {
+        "id": "up",
+        "type": "vertical",
+        "refs": [
+          "l2"
+        ]
+      },
+      {
+        "id": "k2",
+        "type": "distance",
+        "refs": [
+          "c",
+          "d"
+        ],
+        "value": 10
+      }
+    ]
+  },
+  "edit": {
+    "id": "k1",
+    "set": {
+      "value": 35
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "a": {
+        "x": 0,
+        "y": 0
+      },
+      "b": {
+        "x": 35,
+        "y": 0
+      },
+      "c": {
+        "x": 35,
+        "y": 0
+      },
+      "d": {
+        "x": 35,
+        "y": 10
+      }
+    },
+    "derivation": "the second line follows"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "c1",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "c2",
+        "type": "point",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "id": "o1",
+        "type": "circle",
+        "center": "c1",
+        "r": 10,
+        "segments": 16
+      },
+      {
+        "id": "o2",
+        "type": "circle",
+        "center": "c2",
+        "r": 3,
+        "segments": 16
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "c1"
+        ]
+      },
+      {
+        "id": "level",
+        "type": "horizontal",
+        "refs": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "id": "k1",
+        "type": "radius",
+        "refs": [
+          "o1"
+        ],
+        "value": 10
+      },
+      {
+        "id": "k2",
+        "type": "radius",
+        "refs": [
+          "o2"
+        ],
+        "value": 3
+      },
+      {
+        "id": "t",
+        "type": "tangent",
+        "refs": [
+          "o1",
+          "o2"
+        ]
+      }
+    ]
+  },
+  "edit": {
+    "id": "k2",
+    "set": {
+      "value": 4
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "c1": {
+        "x": 0,
+        "y": 0
+      },
+      "c2": {
+        "x": 6,
+        "y": 0
+      },
+      "o1": {
+        "r": 10
+      },
+      "o2": {
+        "r": 4
+      }
+    },
+    "derivation": "10 - 4: inside before the edit, so inside after it"
+  }
+}

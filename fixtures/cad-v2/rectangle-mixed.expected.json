@@ -1,0 +1,17 @@
+{
+  "volume": 8000,
+  "area": 2800,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      40,
+      20,
+      10
+    ]
+  ],
+  "derivation": "lines in any order and direction, listed before their points"
+}

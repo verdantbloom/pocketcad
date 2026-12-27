@@ -1,0 +1,63 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "c",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "a",
+          "type": "point",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "id": "b",
+          "type": "point",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "id": "q",
+          "type": "arc",
+          "center": "c",
+          "start": "a",
+          "end": "b",
+          "segments": 4
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "b",
+          "b": "c"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "c",
+          "b": "a"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 10
+    }
+  ],
+  "root": "pad"
+}

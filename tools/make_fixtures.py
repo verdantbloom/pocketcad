@@ -3,13 +3,17 @@
 vertex rules in SPEC.md and MESH-FORMAT.md. Standard library only.
 
   make_fixtures.py          write the fixtures
-  make_fixtures.py --check  verify formulas, and that the files on disk match this script
+  make_fixtures.py --check  verify formulas, that the files on disk match this script, and that the separate
+                            reader and solver in check_sketches.py reach the version 2 results
 """
 import json
 import math
 import sys
 from collections import Counter
 from pathlib import Path
+
+import check_sketches
+import sketch_fixtures
 
 ROOT = Path(__file__).resolve().parent.parent / "fixtures"
 
@@ -288,10 +292,13 @@ def mesh_fixtures():
 
 
 def files():
-    for folder, ext, items in (("cad", ".pcad", cad_fixtures()), ("mesh", ".pmesh", mesh_fixtures())):
+    for folder, ext, items in (("cad", ".pcad", cad_fixtures()), ("mesh", ".pmesh", mesh_fixtures()),
+                               ("cad-v2", ".pcad", sketch_fixtures.documents())):
         for name, (doc, expected) in items.items():
             yield ROOT / folder / (name + ext), doc
             yield ROOT / folder / (name + ".expected.json"), expected
+    for name, case in sketch_fixtures.solver_cases().items():
+        yield ROOT / "cad-v2-solve" / (name + ".json"), case
 
 
 def check():
@@ -316,7 +323,9 @@ def check():
         assert json.loads(path.read_text()) == json.loads(json.dumps(value)), f"stale: {path}"
     extra = {p for p in ROOT.rglob("*") if p.is_file()} - set(wanted)
     assert not extra, f"unexpected files: {extra}"
-    print(f"ok: formulas match built meshes; {len(wanted) // 2} fixtures on disk are current")
+    count = sum(not p.name.endswith(".expected.json") for p in wanted)
+    print(f"ok: formulas match built meshes; {count} fixtures on disk are current")
+    check_sketches.main()
 
 
 if __name__ == "__main__":

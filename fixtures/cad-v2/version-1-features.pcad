@@ -1,0 +1,16 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [],
+  "features": [
+    {
+      "id": "b",
+      "type": "box",
+      "x": 10,
+      "y": 20,
+      "z": 30
+    }
+  ],
+  "root": "b"
+}

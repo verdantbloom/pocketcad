@@ -1,0 +1,62 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "a",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "b",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "constraints": [
+      {
+        "id": "join",
+        "type": "coincident",
+        "refs": [
+          "a",
+          "b"
+        ]
+      }
+    ]
+  },
+  "edit": {
+    "add": {
+      "id": "extra",
+      "type": "horizontal",
+      "refs": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 2,
+    "redundant": [
+      "extra"
+    ],
+    "conflicting": [],
+    "unchanged": true,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "a": {
+        "x": 0,
+        "y": 0
+      },
+      "b": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "derivation": "the coincident constraint also fixes x, so only the horizontal one can go"
+  }
+}

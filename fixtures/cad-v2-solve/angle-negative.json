@@ -1,0 +1,102 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "o",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "x",
+        "type": "point",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "id": "t",
+        "type": "point",
+        "x": 17.320508075688775,
+        "y": -9.999999999999998
+      },
+      {
+        "id": "base",
+        "type": "line",
+        "a": "o",
+        "b": "x"
+      },
+      {
+        "id": "hand",
+        "type": "line",
+        "a": "o",
+        "b": "t"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "f1",
+        "type": "fix",
+        "refs": [
+          "o"
+        ]
+      },
+      {
+        "id": "f2",
+        "type": "fix",
+        "refs": [
+          "x"
+        ]
+      },
+      {
+        "id": "long",
+        "type": "distance",
+        "refs": [
+          "o",
+          "t"
+        ],
+        "value": 20
+      },
+      {
+        "id": "turn",
+        "type": "angle",
+        "refs": [
+          "base",
+          "hand"
+        ],
+        "value": -30
+      }
+    ]
+  },
+  "edit": {
+    "id": "turn",
+    "set": {
+      "value": -75
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "o": {
+        "x": 0,
+        "y": 0
+      },
+      "x": {
+        "x": 10,
+        "y": 0
+      },
+      "t": {
+        "x": 5.176380902050415,
+        "y": -19.318516525781366
+      }
+    },
+    "derivation": "clockwise is negative"
+  }
+}

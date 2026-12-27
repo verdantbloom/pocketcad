@@ -1,0 +1,123 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "c",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "far",
+        "type": "point",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "id": "t",
+        "type": "point",
+        "x": 2.5,
+        "y": 4.330127018922193
+      },
+      {
+        "id": "o",
+        "type": "circle",
+        "center": "c",
+        "r": 5,
+        "segments": 16
+      },
+      {
+        "id": "l",
+        "type": "line",
+        "a": "far",
+        "b": "t"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "c"
+        ]
+      },
+      {
+        "id": "size",
+        "type": "radius",
+        "refs": [
+          "o"
+        ],
+        "value": 5
+      },
+      {
+        "id": "level",
+        "type": "horizontal",
+        "refs": [
+          "c",
+          "far"
+        ]
+      },
+      {
+        "id": "reach",
+        "type": "distance",
+        "refs": [
+          "c",
+          "far"
+        ],
+        "value": 10
+      },
+      {
+        "id": "on",
+        "type": "point_on",
+        "refs": [
+          "t",
+          "o"
+        ]
+      },
+      {
+        "id": "tan",
+        "type": "tangent",
+        "refs": [
+          "l",
+          "o",
+          "t"
+        ]
+      }
+    ]
+  },
+  "edit": {
+    "id": "reach",
+    "set": {
+      "value": 13
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "c": {
+        "x": 0,
+        "y": 0
+      },
+      "far": {
+        "x": 13,
+        "y": 0
+      },
+      "t": {
+        "x": 1.9230769230769231,
+        "y": 4.615384615384615
+      },
+      "o": {
+        "r": 5
+      }
+    },
+    "derivation": "a 5-12-13 triangle"
+  }
+}

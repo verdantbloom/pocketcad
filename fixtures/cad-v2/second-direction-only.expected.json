@@ -1,0 +1,17 @@
+{
+  "volume": 3600,
+  "area": 1700,
+  "bbox": [
+    [
+      0,
+      0,
+      -9
+    ],
+    [
+      30,
+      20,
+      0
+    ]
+  ],
+  "derivation": "h may be 0 when h2 is not"
+}

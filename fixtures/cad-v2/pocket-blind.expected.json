@@ -1,0 +1,17 @@
+{
+  "volume": 11248.470996024365,
+  "area": 4066.9504380281946,
+  "bbox": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      40,
+      30,
+      10
+    ]
+  ],
+  "derivation": "a slot 6 deep: its floor replaces the opening, its walls are added"
+}

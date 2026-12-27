@@ -1,0 +1,150 @@
+{
+  "sketch": {
+    "id": "s",
+    "type": "sketch",
+    "plane": "XY",
+    "entities": [
+      {
+        "id": "c1",
+        "type": "point",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "s",
+        "type": "point",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "id": "j",
+        "type": "point",
+        "x": 0,
+        "y": 10
+      },
+      {
+        "id": "c2",
+        "type": "point",
+        "x": 0,
+        "y": 15
+      },
+      {
+        "id": "e",
+        "type": "point",
+        "x": 5,
+        "y": 15
+      },
+      {
+        "id": "a1",
+        "type": "arc",
+        "center": "c1",
+        "start": "s",
+        "end": "j",
+        "segments": 4
+      },
+      {
+        "id": "a2",
+        "type": "arc",
+        "center": "c2",
+        "start": "j",
+        "end": "e",
+        "segments": 4
+      }
+    ],
+    "constraints": [
+      {
+        "id": "fix",
+        "type": "fix",
+        "refs": [
+          "c1"
+        ]
+      },
+      {
+        "id": "k1",
+        "type": "horizontal",
+        "refs": [
+          "c1",
+          "s"
+        ]
+      },
+      {
+        "id": "k2",
+        "type": "radius",
+        "refs": [
+          "a1"
+        ],
+        "value": 10
+      },
+      {
+        "id": "k3",
+        "type": "vertical",
+        "refs": [
+          "c1",
+          "j"
+        ]
+      },
+      {
+        "id": "t",
+        "type": "tangent",
+        "refs": [
+          "a1",
+          "a2",
+          "j"
+        ]
+      },
+      {
+        "id": "k4",
+        "type": "radius",
+        "refs": [
+          "a2"
+        ],
+        "value": 5
+      },
+      {
+        "id": "k5",
+        "type": "horizontal",
+        "refs": [
+          "c2",
+          "e"
+        ]
+      }
+    ]
+  },
+  "edit": {
+    "id": "k4",
+    "set": {
+      "value": 8
+    }
+  },
+  "expected": {
+    "status": "solved",
+    "dof": 0,
+    "redundant": [],
+    "conflicting": [],
+    "unchanged": false,
+    "residual_limit": 1e-08,
+    "coordinates": {
+      "c1": {
+        "x": 0,
+        "y": 0
+      },
+      "s": {
+        "x": 10,
+        "y": 0
+      },
+      "j": {
+        "x": 0,
+        "y": 10
+      },
+      "c2": {
+        "x": 0,
+        "y": 18
+      },
+      "e": {
+        "x": 8,
+        "y": 18
+      }
+    },
+    "derivation": "both centres and the joint stay on one line"
+  }
+}

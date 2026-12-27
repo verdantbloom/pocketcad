@@ -1,0 +1,17 @@
+{
+  "volume": 35350.48094716167,
+  "area": 7300.0,
+  "bbox": [
+    [
+      0,
+      -15,
+      0
+    ],
+    [
+      40,
+      30,
+      20
+    ]
+  ],
+  "derivation": "a hexagon 10 deep into the face y=-15; the tool runs from y=-16 to y=-5"
+}

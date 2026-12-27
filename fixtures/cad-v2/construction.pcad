@@ -1,0 +1,112 @@
+{
+  "format": "pocketcad",
+  "version": 2,
+  "name": "fixture",
+  "requires": [
+    "sketch"
+  ],
+  "features": [
+    {
+      "id": "s",
+      "type": "sketch",
+      "plane": "XY",
+      "entities": [
+        {
+          "id": "p1",
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "p2",
+          "type": "point",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "x": 40,
+          "y": 20
+        },
+        {
+          "id": "p4",
+          "type": "point",
+          "x": 0,
+          "y": 20
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "a": "p1",
+          "b": "p2"
+        },
+        {
+          "id": "l2",
+          "type": "line",
+          "a": "p2",
+          "b": "p3"
+        },
+        {
+          "id": "l3",
+          "type": "line",
+          "a": "p3",
+          "b": "p4"
+        },
+        {
+          "id": "l4",
+          "type": "line",
+          "a": "p4",
+          "b": "p1"
+        },
+        {
+          "id": "loose",
+          "type": "point",
+          "x": 90,
+          "y": 90
+        },
+        {
+          "id": "d1",
+          "type": "point",
+          "x": -50,
+          "y": 0
+        },
+        {
+          "id": "d2",
+          "type": "point",
+          "x": 90,
+          "y": 5
+        },
+        {
+          "id": "aid",
+          "type": "line",
+          "a": "d1",
+          "b": "d2",
+          "construction": true
+        },
+        {
+          "id": "ringc",
+          "type": "point",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "id": "ring",
+          "type": "circle",
+          "center": "ringc",
+          "r": 80,
+          "segments": 8,
+          "construction": true
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "pad",
+      "type": "pad",
+      "sketch": "s",
+      "h": 10
+    }
+  ],
+  "root": "pad"
+}
