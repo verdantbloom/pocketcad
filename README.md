@@ -8,8 +8,8 @@ Try them in the browser:
 - Mesh modeling: https://mesh.verdantbloom.bar (TypeScript), https://mesh-rust.verdantbloom.bar (Rust)
 
 Status: first versions of all eight apps are built and pass the shared fixtures for their family.
-All four CAD apps edit, save and export STL, and have constrained sketches with pad and pocket; none has
-fillets yet. mesh-node, mesh-rust, mesh-kotlin and mesh-swift edit, save and export GLB. The two Swift apps
+All four CAD apps edit, save and export STL, and have constrained sketches with pad and pocket. They
+round and bevel sketch corners and the outlines of prisms, not edges in general. mesh-node, mesh-rust, mesh-kotlin and mesh-swift edit, save and export GLB. The two Swift apps
 have only run in the Simulator, not on a real iPhone or iPad.
 
 | | Browser, TypeScript | Browser, Rust + WASM | iPhone/iPad, Swift | Android, Kotlin |
